@@ -6,6 +6,8 @@
 set -euo pipefail
 PARENTDIR=$(dirname "$0")
 cd "$PARENTDIR"
+# Finder metadata must not end up in the kexts, the app or the package
+find . -name ".DS_Store" -type f -delete 2>/dev/null || true
 S=Build
 rm -rf "$S"; mkdir -p "$S"
 if [ "${1:-}" = "-v" ]; then
