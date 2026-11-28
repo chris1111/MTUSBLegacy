@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+        <key>CFBundleLocalizations</key>
+        <array>
+                <string>en</string>
+                <string>da</string>
+                <string>de</string>
+                <string>es</string>
+                <string>fr</string>
+                <string>fr-CA</string>
+                <string>it</string>
+                <string>ja</string>
+                <string>ko</string>
+                <string>nl</string>
+                <string>pl</string>
+                <string>pt-PT</string>
+                <string>ru</string>
+                <string>sv</string>
+                <string>tr</string>
+                <string>zh-Hans</string>
+        </array>
+        <key>CFBundleDevelopmentRegion</key>
+        <string>en</string>
+        <key>CFBundleExecutable</key>
+        <string>MTUSBWiFiBar</string>
+        <key>CFBundleIconFile</key>
+        <string>MTUSBWiFiBar</string>
+        <key>CFBundleIdentifier</key>
+        <string>com.chris1111.MTUSBWiFiBar</string>
+        <key>CFBundleInfoDictionaryVersion</key>
+        <string>6.0</string>
+        <key>CFBundleName</key>
+        <string>MTUSBWiFiBar</string>
+        <key>CFBundlePackageType</key>
+        <string>APPL</string>
+        <key>CFBundleShortVersionString</key>
+        <string>1.0.3</string>
+        <key>CFBundleVersion</key>
+        <string>1.0.3</string>
+        <key>LSMinimumSystemVersion</key>
+        <string>11.0</string>
+        <key>LSUIElement</key>
+        <true/>
+        <key>NSHumanReadableCopyright</key>
+        <string>Copyright © 2026 chris1111, All Right Reserved.</string>
+        <key>NSPrincipalClass</key>
+        <string>NSApplication</string>
+</dict>
+</plist>

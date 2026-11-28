@@ -1,0 +1,45 @@
+/* MTUSBWiFiBar - fr-CA */
+"Networks" = "Réseaux";
+"Scanning…" = "Recherche…";
+"Rescan Now" = "Actualiser maintenant";
+"Rejoin \"%@\" Now" = "Se reconnecter à « %@ » maintenant";
+"Forget \"%@\"" = "Oublier « %@ »";
+"Reveal Log" = "Afficher le journal";
+"About MTUSBWiFiBar" = "À propos de MTUSBWiFiBar";
+"Quit MTUSBWiFiBar" = "Quitter MTUSBWiFiBar";
+"No networks found" = "Aucun réseau trouvé";
+"%@ - %d dBm, ch %u" = "%@ - %d dBm, can. %u";
+"saved" = "enregistré";
+"selected" = "sélectionné";
+"Dongle on USB - driver not loaded" = "Dongle sur USB - pilote non chargé";
+"Dongle: Unplugged" = "Dongle : débranché";
+"Connected" = "Connecté";
+"%@ - %d dBm, channel %u" = "%@ - %d dBm, canal %u";
+"Joining \"%@\" - no link, retrying (attempt %ld)" = "Connexion à « %@ » - pas de lien, nouvelle tentative (essai %ld)";
+"Joining \"%@\" - %ld s" = "Connexion à « %@ » - %ld s";
+"Adapter chip did not start - re-plug it once (driver retrying)" = "La puce de l’adaptateur n’a pas démarré - rebranchez-le une fois (le pilote réessaie)";
+"Dongle ready - not connected" = "Dongle prêt - non connecté";
+"Driver not reachable" = "Pilote inaccessible";
+"(hidden)" = "(masqué)";
+"No user client connection. Rescan and try again." = "Aucune connexion au client utilisateur. Actualisez la recherche et réessayez.";
+"Not a remembered network" = "Réseau non mémorisé";
+"Select the network in the Networks list and enter its password. It stays saved and the app reconnects to it by itself after a restart; Forget removes it." = "Sélectionnez le réseau dans la liste Réseaux et saisissez son mot de passe. Il reste enregistré et l’app s’y reconnecte d’elle-même après un redémarrage ; « Oublier » le supprime.";
+"Join failed" = "Échec de la connexion";
+"The driver rejected the association stream." = "Le pilote a rejeté le flux d’association.";
+"Password for \"%@\"" = "Mot de passe pour « %@ »";
+"Enter the router password to establish the connection. The network is remembered in this app's own profile file (~/Library/Application Support/MTUSBWiFiBar/Profiles.plist - never the macOS Keychain) and the app reconnects to it by itself after a restart; use Forget in the menu to remove it." = "Saisissez le mot de passe du routeur pour établir la connexion. Le réseau est mémorisé dans le fichier de profil propre à cette app (~/Library/Application Support/MTUSBWiFiBar/Profiles.plist - jamais dans le trousseau macOS) et l’app s’y reconnecte d’elle-même après un redémarrage ; utilisez « Oublier » dans le menu pour le supprimer.";
+"Join" = "Se connecter";
+"Cancel" = "Annuler";
+"Passphrase (8..63 characters)" = "Phrase secrète (8 à 63 caractères)";
+"Show password" = "Afficher le mot de passe";
+"Show the passphrase while typing" = "Afficher la phrase secrète pendant la saisie";
+"driver unreachable" = "pilote inaccessible";
+"connected" = "connecté";
+"%@ - channel %u, %d dBm%@" = "%@ - canal %u, %d dBm%@";
+"Joining \"%@\" - not connected yet%@" = "Connexion à « %@ » - pas encore connecté%@";
+"Dongle ready - not connected%@" = "Dongle prêt - non connecté%@";
+" (driver %@)" = " (pilote %@)";
+
+"No RT2870USBWirelessDriver service found. Load MTUSBLegacy and the RT2870 driver, or plug the dongle in." = "Aucun service RT2870USBWirelessDriver trouvé. Chargez MTUSBLegacy et le driver RT2870, ou branchez le dongle.";
+
+"Disconnected - press Connect to rejoin" = "Déconnecté - choisissez Connect pour rejoindre le réseau";

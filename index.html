@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Wireless MTUSBLegacy-WIFI - the MediaTek / Ralink USB Wi-Fi driver for macOS Big Sur 11 to Tahoe 26, OpenCore and Clover.">
+<title>Wireless MTUSBLegacy-WIFI</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="19.4" r="2.1" fill="%2338bdf8"/><path d="M6 13.8a8.6 8.6 0 0 1 12 0M2.6 10a13.2 13.2 0 0 1 18.8 0" fill="none" stroke="%2338bdf8" stroke-width="2.2" stroke-linecap="round"/></svg>'>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#070b16;--panel:#0e1527;--panel2:#121b32;--line:rgba(255,255,255,.09);--ink:#e8eefc;--muted:#93a3c4;
+  --accent:#38bdf8;--accent2:#818cf8;--ok:#34d399;--warn:#fbbf24;--radius:18px}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);
+  background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1000px 600px at 85% -10%,rgba(56,189,248,.14),transparent 60%),
+  radial-gradient(900px 560px at -10% 20%,rgba(129,140,248,.12),transparent 60%)}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);
+  background:rgba(7,11,22,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.2px;color:var(--ink)}
+.brand svg{width:22px;height:22px;color:var(--accent)}
+.links{display:flex;gap:22px;font-size:14px} .links a{color:var(--muted)} .links a:hover{color:var(--ink);text-decoration:none}
+@media(max-width:760px){.links{display:none}}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:12px;font-weight:600;font-size:15px;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease;text-decoration:none!important}
+.btn svg{width:18px;height:18px}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06101f;box-shadow:0 10px 30px rgba(56,189,248,.25)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(56,189,248,.35)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.03)}
+.btn.ghost:hover{background:rgba(255,255,255,.07)}
+.btn.small{padding:8px 14px;font-size:14px}
+header.hero{padding:84px 0 56px;text-align:center}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:600;color:#bfe9ff;
+  background:rgba(56,189,248,.10);border:1px solid rgba(56,189,248,.35);padding:6px 14px;border-radius:999px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.halo{width:104px;height:104px;margin:34px auto 26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 30% 25%,rgba(56,189,248,.35),rgba(129,140,248,.18));border:1px solid rgba(56,189,248,.45);
+  box-shadow:0 0 60px rgba(56,189,248,.28),inset 0 0 24px rgba(56,189,248,.2);color:#d7f2ff}
+.halo svg{width:54px;height:54px}
+h1{font-size:clamp(34px,5.4vw,58px);letter-spacing:-1.2px;line-height:1.08}
+h1 span{background:linear-gradient(135deg,#7dd3fc,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:720px;margin:18px auto 0;color:var(--muted);font-size:18px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:52px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.stat b{display:block;font-size:26px;letter-spacing:-.5px} .stat span{color:var(--muted);font-size:13.5px}
+section{padding:54px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;letter-spacing:-.5px;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:28px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}} @media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:22px}
+.card h3{font-size:16.5px;margin:12px 0 6px} .card p{color:var(--muted);font-size:14.5px}
+.ico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:var(--accent)}
+.ico svg{width:20px;height:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+.chip.hl{border-color:rgba(56,189,248,.5);color:#bfe9ff}
+.tested{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px} @media(max-width:700px){.tested{grid-template-columns:1fr}}
+.dongle{display:flex;gap:14px;align-items:center}
+.led{width:12px;height:12px;border-radius:50%;flex:none}
+.ok{color:var(--ok);font-weight:600;font-size:13px}
+.mono,code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+code{background:rgba(255,255,255,.06);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{position:relative;padding:18px 20px 18px 64px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:18px;width:30px;height:30px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-weight:700;color:#06101f;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.step b{display:block;margin-bottom:2px} .step p{color:var(--muted);font-size:14.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:760px){.two{grid-template-columns:1fr}}
+pre{background:#0a1122;border:1px solid var(--line);border-radius:14px;padding:16px;overflow:auto;color:#cfe3ff;font-size:13px;line-height:1.55;margin-top:10px}
+.note{display:flex;gap:12px;align-items:flex-start;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.3);
+  border-radius:14px;padding:14px 16px;color:#f5dfa4;font-size:14.5px;margin-top:16px}
+.note svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--warn)}
+.search{width:100%;max-width:420px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);
+  color:var(--ink);font-size:15px;outline:none;margin-bottom:16px}
+.search:focus{border-color:rgba(56,189,248,.6);box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+details.dev{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+details.dev summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-weight:600}
+details.dev summary::-webkit-details-marker{display:none}
+details.dev summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+  transform:rotate(45deg);margin-left:14px;transition:transform .2s}
+details.dev[open] summary::after{transform:rotate(-135deg)}
+.chipname{flex:1} .count{font-size:12.5px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);padding:2px 10px;border-radius:999px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 18px;border-top:1px solid var(--line)} th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.5px}
+tr.hide{display:none}
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.fade{animation:rise .7s ease both} @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2.6 9.6a13.6 13.6 0 0 1 18.8 0"/><path d="M6 13.2a9 9 0 0 1 12 0"/><path d="M9.3 16.6a4.4 4.4 0 0 1 5.4 0"/><circle cx="12" cy="19.6" r="1.6" fill="currentColor" stroke="none"/></svg>Wireless MTUSBLegacy-WIFI</a>
+  <div class="links"><a href="#features">Features</a><a href="#chips">Chipsets</a><a href="#install">Install</a><a href="#app">App</a><a href="#devices">Devices</a><a href="#faq">Notes</a></div>
+  <a class="btn ghost small" href="https://github.com/chris1111/MTUSBLegacy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Source</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap fade">
+  <span class="badge"><i></i>Release 1.0.3 &middot; macOS Big Sur 11 &rarr; Tahoe 26</span>
+  <div class="halo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2.6 9.6a13.6 13.6 0 0 1 18.8 0"/><path d="M6 13.2a9 9 0 0 1 12 0"/><path d="M9.3 16.6a4.4 4.4 0 0 1 5.4 0"/><circle cx="12" cy="19.6" r="1.6" fill="currentColor" stroke="none"/></svg></div>
+  <h1>MediaTek &amp; Ralink USB Wi-Fi<br><span>back on modern macOS</span></h1>
+  <p class="lead">The original MediaTek / Ralink <b>RT2870USBWirelessDriver 5.0.1</b>, brought to macOS Tahoe 26 by the <b>MTUSBLegacy</b> compatibility kext &mdash; no root patching, no OCLP. With the native-style <b>MTUSBWiFiBar</b> menu bar app.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/chris1111/MTUSBLegacy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download on GitHub</a>
+    <a class="btn ghost" href="#install">Installation guide</a>
+    <a class="btn ghost" href="Support_Donate.html">Support the project</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>236</b><span>USB IDs supported</span></div>
+    <div class="stat"><b>6</b><span>chip families</span></div>
+    <div class="stat"><b>0</b><span>root patches needed</span></div>
+    <div class="stat"><b>OC + Clover</b><span>one installer</span></div>
+  </div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <h2>Features</h2>
+  <p class="sub">The vendor driver does the radio work it always did; MTUSBLegacy gives it back the USB family it was written for.</p>
+  <div class="grid">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg></div>
+      <h3>Legacy USB shim</h3><p>MTUSBLegacy.kext rebuilds the IOUSBFamily device, interface and pipe objects the 2015 driver expects, on top of Apple&rsquo;s modern IOUSBHostFamily.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <h3>Safe by design</h3><p>At start the shim checks every vtable offset the driver uses. On any mismatch it publishes nothing and the driver simply never loads &mdash; no panic.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
+      <h3>Firmware &amp; LEDs</h3><p>The original firmware images are inside the driver: no files to copy, and the dongle LEDs work as intended (green on the Archer T2UH, blue on the Alfa).</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg></div>
+      <h3>Native-style menu bar app</h3><p>MTUSBWiFiBar: fast scans, signal bars, password prompt, remembered networks and automatic rejoin after a restart.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <h3>WPA2 &amp; WPA</h3><p>WPA2-PSK (AES / TKIP), WPA-PSK and open networks. The WPA key is derived locally from your password and network name.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h18M3 17h12"/></svg></div>
+      <h3>One installer</h3><p>Wireless MTUSBLegacy-WIFI.pkg installs to OpenCore or Clover, adds the app and its launch agent, and uninstalls everything cleanly.</p></div>
+  </div>
+</div></section>
+
+<section id="chips"><div class="wrap">
+  <h2>Supported chipsets</h2>
+  <p class="sub">Every chip family handled by RT2870USBWirelessDriver 5.0.1. The driver identifies the chip by itself when the dongle is plugged in.</p>
+  <div class="chips">
+    <span class="chip hl">MT7612U (MT7662)</span><span class="chip hl">MT7610U (MT7610 / MT7630 / MT7650)</span><span class="chip hl">MT7601U</span>
+    <span class="chip">RT5572</span><span class="chip">RT5372</span><span class="chip">RT5370</span><span class="chip">RT3573</span><span class="chip">RT3572</span>
+    <span class="chip">RT3370</span><span class="chip">RT3072</span><span class="chip">RT3071</span><span class="chip">RT3070</span><span class="chip">RT8070</span>
+    <span class="chip">RT2870</span><span class="chip">RT2770</span><span class="chip">RT2070</span>
+  </div>
+  <div class="tested">
+    <div class="card dongle"><span class="led" style="background:#34d399;box-shadow:0 0 12px #34d399"></span>
+      <div><b>TP-Link Archer T2UH</b> <span class="mono">148f:761a</span><br><span class="ok">&#10003; Tested on Tahoe 26.7.3</span> &middot; <span style="color:var(--muted)">MT7610U</span></div></div>
+    <div class="card dongle"><span class="led" style="background:#60a5fa;box-shadow:0 0 12px #60a5fa"></span>
+      <div><b>Alfa AWUS036ACM</b> <span class="mono">0e8d:7612</span><br><span class="ok">&#10003; Tested on Tahoe 26.7.3</span> &middot; <span style="color:var(--muted)">MT7612U</span></div></div>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>Installation</h2>
+  <p class="sub">Run <b>Wireless MTUSBLegacy-WIFI.pkg</b> and pick your bootloader. A restart is required after the installation.</p>
+  <div class="steps">
+    <div class="step"><b>Choose OpenCore or Clover</b><p>The installer copies <code>MTUSBLegacy.kext</code> and <code>RT2870USBWirelessDriver.kext</code> to <code>EFI/OC/Kexts</code> or <code>EFI/CLOVER/kexts/Other</code>, installs MTUSBWiFiBar in <code>/Applications</code> and its launch agent.</p></div>
+    <div class="step"><b>Restart</b><p>Plug the dongle in. The Wi-Fi icon appears in the menu bar once the driver is up.</p></div>
+    <div class="step"><b>Join your network</b><p>Open the Wi-Fi menu, pick your network and enter the router password. It is remembered and rejoined automatically after the next restart.</p></div>
+  </div>
+  <div class="two" style="margin-top:22px">
+    <div class="card"><h3 style="margin-top:0">OpenCore &mdash; Kernel &gt; Add</h3><p>The shim must come first: the driver depends on it.</p>
+<pre>1  MTUSBLegacy.kext
+   ExecutablePath  Contents/MacOS/MTUSBLegacy
+2  RT2870USBWirelessDriver.kext
+   ExecutablePath  Contents/MacOS/RT2870USBWirelessDriver</pre></div>
+    <div class="card"><h3 style="margin-top:0">Clover &mdash; kexts/Other</h3><p>Both kexts in <code>EFI/CLOVER/kexts/Other</code>. MTUSBLegacy comes first alphabetically and the driver declares it as a dependency.</p>
+<pre>EFI/CLOVER/kexts/Other/
+  MTUSBLegacy.kext
+  RT2870USBWirelessDriver.kext</pre></div>
+  </div>
+  <p class="sub" style="margin:20px 0 0">Check that both are loaded: <code>kextstat | grep -i -E "MTUSB|Ralink"</code></p>
+</div></section>
+
+<section id="app"><div class="wrap">
+  <h2>MTUSBWiFiBar</h2>
+  <p class="sub">Everything happens from the Wi-Fi icon in the menu bar.</p>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">Connect / Disconnect</h3><p>Disconnect leaves the network and shows the slashed Wi-Fi icon until you press Connect again.</p></div>
+    <div class="card"><h3 style="margin-top:0">Forget</h3><p>Removes the saved network and its password. The app never uses the macOS Keychain: profiles stay in its own file.</p></div>
+    <div class="card"><h3 style="margin-top:0">Reveal Log</h3><p>For any bug choose Reveal Log and send <code>~/Library/Logs/MTUSBWiFiBar.log</code> &mdash; it includes the driver&rsquo;s kernel messages.</p></div>
+  </div>
+</div></section>
+
+<section id="devices"><div class="wrap">
+  <h2>Supported devices</h2>
+  <p class="sub">236 USB IDs from the driver&rsquo;s personalities, grouped by chipset. The chipset comes from the vendor personality names.</p>
+  <input class="search" id="q" type="search" placeholder="Search a USB ID or a brand" autocomplete="off">
+  <details class="dev"><summary><span class="chipname">MT7612U</span><span class="count">9</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">056e:400a</td><td>ELECOM - MT7612 - 1</td></tr><tr><td class="mono">0846:9053</td><td>MT7612-NetGear</td></tr><tr><td class="mono">0b05:17eb</td><td>MT7612-ASUS</td></tr><tr><td class="mono">0b05:180b</td><td>MT7612-Asus-180B-0B05</td></tr><tr><td class="mono">0b05:1833</td><td>MT7612-ASUS-1</td></tr><tr><td class="mono">0e8d:7612</td><td>MT7612-GLP</td></tr><tr><td class="mono">0e8d:761b</td><td>MT7612-1</td></tr><tr><td class="mono">7392:a722</td><td>MT7612-Edimax</td></tr><tr><td class="mono">7392:b720</td><td>MT7612-GLP-7722ULC</td></tr></tbody></table></details><details class="dev"><summary><span class="chipname">MT7612U (MT7662)</span><span class="count">1</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">0e8d:7662</td><td>MTK - MT7662 -1</td></tr></tbody></table></details><details class="dev"><summary><span class="chipname">MT7610U</span><span class="count">18</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">0586:3425</td><td>MT7610-ZyXEL</td></tr><tr><td class="mono">07b8:7610</td><td>MT7610-Abocom</td></tr><tr><td class="mono">07d1:3d02</td><td>D-Link - MT7610 - DWA171</td></tr><tr><td class="mono">0b05:17d1</td><td>ASUSMT7610</td></tr><tr><td class="mono">0b05:17db</td><td>MTK - MT7610 -3</td></tr><tr><td class="mono">0e8d:7610</td><td>MTK - MT7610 -2</td></tr><tr><td class="mono">0e8d:761a</td><td>MT7610-Winstar</td></tr><tr><td class="mono">13b1:003e</td><td>Cisco - MT7610 -3</td></tr><tr><td class="mono">148f:7610</td><td>MTK - MT7610 -1</td></tr><tr><td class="mono">148f:761a</td><td>TP-LINK-MT7610-1</td></tr><tr><td class="mono">2019:ab31</td><td>MT7610-Planex, PCI - 7610</td></tr><tr><td class="mono">20f4:806b</td><td>MT7610-TRENDnet</td></tr><tr><td class="mono">2357:0105</td><td>TP-LINK-MT7610</td></tr><tr><td class="mono">2357:010b</td><td>TP-LINK-MT7610-2</td></tr><tr><td class="mono">2357:0123</td><td>TP-LINK-MT7610-3</td></tr><tr><td class="mono">5702:293c</td><td>MT7610-Comcast-293C-5702</td></tr><tr><td class="mono">7392:a711</td><td>MT7610-Asus-A711-7392</td></tr><tr><td class="mono">7392:b711</td><td>MT7610-Asus-B711-7392</td></tr></tbody></table></details><details class="dev"><summary><span class="chipname">MT7610U (MT7650)</span><span class="count">1</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">0e8d:7652</td><td>MTK - MT7650 -1</td></tr></tbody></table></details><details class="dev"><summary><span class="chipname">MT7601U</span><span class="count">3</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">148f:7601</td><td>MTK - MT7601 - 1</td></tr><tr><td class="mono">148f:760b</td><td>MTK - MT7601 - 2</td></tr><tr><td class="mono">7392:7710</td><td>Edimax - MT7601</td></tr></tbody></table></details><details class="dev"><summary><span class="chipname">RT5572</span><span class="count">4</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">0df6:0069</td><td>Sitecom19 - RT5572</td></tr><tr><td class="mono">0df6:006f</td><td>Sitecom22 - RT5572</td></tr><tr><td class="mono">148f:5572</td><td>Ralink5572</td></tr><tr><td class="mono">1740:0602</td><td>EnGenius-RT5572</td></tr></tbody></table></details><details class="dev"><summary><span class="chipname">RT5372</span><span class="count">1</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">148f:5372</td><td>Ralink5372</td></tr></tbody></table></details><details class="dev"><summary><span class="chipname">RT5370</span><span class="count">2</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">148f:5370</td><td>Ralink5370</td></tr><tr><td class="mono">f201:5370</td><td>TP-LINK - RT5370</td></tr></tbody></table></details><details class="dev"><summary><span class="chipname">RT3573</span><span class="count">7</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">0846:9012</td><td>Netgear - RT3573</td></tr><tr><td class="mono">0df6:0067</td><td>Sitecom20 - RT3573 - 2</td></tr><tr><td class="mono">0df6:006a</td><td>Sitecom20 - RT3573 - 1</td></tr><tr><td class="mono">0df6:006e</td><td>Sitecom23 - RT3573 - 3</td></tr><tr><td class="mono">13b1:003b</td><td>WNC - RT3573</td></tr><tr><td class="mono">148f:3573</td><td>Ralink3573</td></tr><tr><td class="mono">2001:3c1f</td><td>ALPHA10 - RT3573</td></tr></tbody></table></details><details class="dev"><summary><span class="chipname">RT3572</span><span class="count">9</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">04bb:0944</td><td>IO-DATA - RT3572</td></tr><tr><td class="mono">0df6:0041</td><td>Sitecom11 - RT3572</td></tr><tr><td class="mono">0df6:0068</td><td>Sitecom18 - RT3572</td></tr><tr><td class="mono">148f:3572</td><td>Ralink3572</td></tr><tr><td class="mono">1690:0740</td><td>ASKEY - RT3572 - 1</td></tr><tr><td class="mono">1690:0744</td><td>ASKEY - RT3572 - 2</td></tr><tr><td class="mono">1740:0600</td><td>EnGenius-RT3572</td></tr><tr><td class="mono">1740:9801</td><td>EnGenius-3572</td></tr><tr><td class="mono">5a57:0284</td><td>Zinwell - RT3572</td></tr></tbody></table></details><details class="dev"><summary><span class="chipname">RT3370</span><span class="count">2</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">0df6:0050</td><td>Sitecom16 - RT3370</td></tr><tr><td class="mono">148f:3370</td><td>Ralink3370</td></tr></tbody></table></details><details class="dev"><summary><span class="chipname">RT3072</span><span class="count">12</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">04bb:0945</td><td>IO-DATA - RT3072</td></tr><tr><td class="mono">0789:0169</td><td>Logitec - RT3072</td></tr><tr><td class="mono">07d1:3c0a</td><td>D-Link 3072 - 1</td></tr><tr><td class="mono">07d1:3c15</td><td>D-Link 3072 - 2</td></tr><tr><td class="mono">0df6:0042</td><td>Sitecom10 - RT3072</td></tr><tr><td class="mono">0df6:004a</td><td>Sitecom15 - RT3072</td></tr><tr><td class="mono">0df6:004d</td><td>Sitecom12 - RT3072</td></tr><tr><td class="mono">0df6:0051</td><td>Sitecom17 - RT3072</td></tr><tr><td class="mono">148f:3072</td><td>Ralink3072</td></tr><tr><td class="mono">1740:9706</td><td>EnGenius-3072</td></tr><tr><td class="mono">2019:ab29</td><td>PCI - 3072</td></tr><tr><td class="mono">5a57:0283</td><td>Zinwell - RT3072</td></tr></tbody></table></details><details class="dev"><summary><span class="chipname">RT3071</span><span class="count">6</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">0789:0166</td><td>Logitec - RT3071</td></tr><tr><td class="mono">083a:a512</td><td>Arcadyan5 - RT3071</td></tr><tr><td class="mono">0df6:0040</td><td>Sitecom8 - RT3071</td></tr><tr><td class="mono">0df6:0047</td><td>Sitecom14 - RT3071</td></tr><tr><td class="mono">148f:3071</td><td>Ralink3071</td></tr><tr><td class="mono">1740:9705</td><td>EnGenius-3071</td></tr></tbody></table></details><details class="dev"><summary><span class="chipname">RT3070</span><span class="count">34</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">0411:015d</td><td>Buffalo-3070</td></tr><tr><td class="mono">0586:341a</td><td>Zyxel - 3070</td></tr><tr><td class="mono">0789:0164</td><td>Logitec - RT3070</td></tr><tr><td class="mono">07d1:3c08</td><td>D-Link 3070</td></tr><tr><td class="mono">07d1:3c0b</td><td>D-Link 3070 - 4</td></tr><tr><td class="mono">07d1:3c0d</td><td>D-Link 3070 - 1</td></tr><tr><td class="mono">07d1:3c0e</td><td>D-Link 3070 - 2</td></tr><tr><td class="mono">07d1:3c0f</td><td>D-Link 3070 - 3</td></tr><tr><td class="mono">07d1:3c16</td><td>D-Link 3070 - 5</td></tr><tr><td class="mono">07d1:3c17</td><td>D-Link 3070 - 6</td></tr><tr><td class="mono">083a:7511</td><td>Arcadyan4 - RT3070</td></tr><tr><td class="mono">083a:a703</td><td>IO-MAGIC - RT3070</td></tr><tr><td class="mono">083a:f511</td><td>2wire - RT3070</td></tr><tr><td class="mono">0db0:3870</td><td>MSI - RT3070 - 3</td></tr><tr><td class="mono">0db0:6899</td><td>MSI - RT3070 - 1</td></tr><tr><td class="mono">0db0:870a</td><td>MSI - RT3070 - 4</td></tr><tr><td class="mono">0db0:899a</td><td>MSI - RT3070 - 2</td></tr><tr><td class="mono">0df6:003e</td><td>Sitecom7 - RT3070</td></tr><tr><td class="mono">0df6:0048</td><td>Sitecom13 - RT3070</td></tr><tr><td class="mono">0e66:0013</td><td>Hawking-RT3070-1</td></tr><tr><td class="mono">0e66:0017</td><td>Hawking-RT3070-2</td></tr><tr><td class="mono">0e66:0018</td><td>Hawking-RT3070-3</td></tr><tr><td class="mono">1044:800d</td><td>Gigabyte - RT3070</td></tr><tr><td class="mono">13d3:3305</td><td>AzureWave - RT3070</td></tr><tr><td class="mono">148f:3070</td><td>Ralink3070-1, Ralink3070-2</td></tr><tr><td class="mono">1737:0078</td><td>Linksys - RT3070</td></tr><tr><td class="mono">1d4d:000c</td><td>Pegatron3 - RT3070</td></tr><tr><td class="mono">1d4d:000e</td><td>Pegatron4 - RT3070</td></tr><tr><td class="mono">203d:1480</td><td>Encore - RT3070 - 1</td></tr><tr><td class="mono">203d:149a</td><td>Encore - RT3070 - 2</td></tr><tr><td class="mono">203d:14a1</td><td>Encore - RT3070 - 3</td></tr><tr><td class="mono">203d:14a9</td><td>Encore - RT3070 - 4</td></tr><tr><td class="mono">20b8:8888</td><td>PARA INDUSTRIAL - RT3070</td></tr><tr><td class="mono">5a57:5257</td><td>Zinwell - RT3070</td></tr></tbody></table></details><details class="dev"><summary><span class="chipname">RT8070</span><span class="count">2</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">0789:0168</td><td>Logitec - RT8070</td></tr><tr><td class="mono">148f:8070</td><td>Ralink8070</td></tr></tbody></table></details><details class="dev"><summary><span class="chipname">RT2770</span><span class="count">11</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">083a:7512</td><td>Arcadyan3 - RT2770</td></tr><tr><td class="mono">0df6:0039</td><td>Sitecom5 - RT2770</td></tr><tr><td class="mono">0df6:003c</td><td>Sitecom6 - RT2770</td></tr><tr><td class="mono">100d:9031</td><td>Motorola - RT2770 - 1</td></tr><tr><td class="mono">100d:9032</td><td>Motorola - RT2770 - 2</td></tr><tr><td class="mono">1044:800c</td><td>Gigabyte - RT2770</td></tr><tr><td class="mono">148f:2770</td><td>Ralink2770</td></tr><tr><td class="mono">14b2:3c11</td><td>Linktek - 2770</td></tr><tr><td class="mono">1d4d:0001</td><td>Pegatron1 - 2770</td></tr><tr><td class="mono">1d4d:0002</td><td>Pegatron2 - 2770</td></tr><tr><td class="mono">2019:ab24</td><td>AboCom1, Planex - 2770</td></tr></tbody></table></details><details class="dev"><summary><span class="chipname">RT2870</span><span class="count">16</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">0411:00e8</td><td>Buffalo-2870-1</td></tr><tr><td class="mono">0411:0148</td><td>Buffalo-2870-2</td></tr><tr><td class="mono">0411:0150</td><td>Buffalo-2870-3</td></tr><tr><td class="mono">07aa:0041</td><td>Gemtek - RT2870 - 2</td></tr><tr><td class="mono">07aa:0042</td><td>Gemtek - RT2870 - 3</td></tr><tr><td class="mono">07d1:3317</td><td>D-Link - RT2870 - DWA137</td></tr><tr><td class="mono">07d1:3c09</td><td>D-Link - RT2870 - DWA140</td></tr><tr><td class="mono">07d1:3c11</td><td>D-Link - RT2870 - DWA160</td></tr><tr><td class="mono">07d1:3c13</td><td>ALPHA2, D-Link - RT2870 - DWA130</td></tr><tr><td class="mono">083a:d522</td><td>DT - 2870</td></tr><tr><td class="mono">1044:800b</td><td>Gigabyte - RT2870</td></tr><tr><td class="mono">14b2:3c08</td><td>ALPHA3, Linktek - 2870</td></tr><tr><td class="mono">15a9:0010</td><td>Gemtek - RT2870 - 1</td></tr><tr><td class="mono">1737:0070</td><td>Linksys - RT2870 - 1</td></tr><tr><td class="mono">1737:0071</td><td>Linksys - RT2870 - 2</td></tr><tr><td class="mono">2019:ed06</td><td>Edimax-1, Planex - 2870</td></tr></tbody></table></details><details class="dev"><summary><span class="chipname">RT2070</span><span class="count">1</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">148f:2070</td><td>Ralink2070</td></tr></tbody></table></details><details class="dev"><summary><span class="chipname">RT2870 family (chip detected at runtime)</span><span class="count">97</span></summary><table><thead><tr><th>USB ID</th><th>Vendor personality name</th></tr></thead><tbody><tr><td class="mono">0471:200f</td><td>Philips</td></tr><tr><td class="mono">050d:8053</td><td>Belkin - F5D 8053</td></tr><tr><td class="mono">050d:815c</td><td>Belkin</td></tr><tr><td class="mono">0586:3416</td><td>Zyxel-1</td></tr><tr><td class="mono">0586:3418</td><td>Zyxel-3</td></tr><tr><td class="mono">0586:341e</td><td>Zyxel - 4</td></tr><tr><td class="mono">07aa:002f</td><td>Corega1</td></tr><tr><td class="mono">07aa:003c</td><td>Corega3</td></tr><tr><td class="mono">07aa:003f</td><td>Corega4</td></tr><tr><td class="mono">07b8:2770</td><td>AboCom2</td></tr><tr><td class="mono">07b8:2870</td><td>AboCom3</td></tr><tr><td class="mono">07b8:3070</td><td>AboCom5</td></tr><tr><td class="mono">07b8:3071</td><td>AboCom6</td></tr><tr><td class="mono">07b8:3072</td><td>AboCom7</td></tr><tr><td class="mono">07d1:3c1b</td><td>ALPHA11</td></tr><tr><td class="mono">083a:6618</td><td>Accton</td></tr><tr><td class="mono">083a:7522</td><td>Arcadyan1</td></tr><tr><td class="mono">083a:8522</td><td>Arcadyan2</td></tr><tr><td class="mono">083a:a618</td><td>SMC-1, SMC2</td></tr><tr><td class="mono">083a:a701</td><td>SMC-3</td></tr><tr><td class="mono">083a:a702</td><td>SMC-4</td></tr><tr><td class="mono">083a:b522</td><td>SMC1</td></tr><tr><td class="mono">0b05:1731</td><td>ASUS1</td></tr><tr><td class="mono">0b05:1732</td><td>ASUSGEN</td></tr><tr><td class="mono">0b05:1742</td><td>ASUS2</td></tr><tr><td class="mono">0b05:1760</td><td>ASUS3</td></tr><tr><td class="mono">0b05:1761</td><td>ASUS4</td></tr><tr><td class="mono">0b05:1784</td><td>ASUS6</td></tr><tr><td class="mono">0b05:179d</td><td>ASUS8</td></tr><tr><td class="mono">0b05:17a7</td><td>ASUS7</td></tr><tr><td class="mono">0b05:17ad</td><td>ASUS10</td></tr><tr><td class="mono">0b05:17bc</td><td>ASUS9</td></tr><tr><td class="mono">0cde:0022</td><td>ZCOM</td></tr><tr><td class="mono">0df6:0017</td><td>Sitecom1</td></tr><tr><td class="mono">0df6:002b</td><td>Zyxel-2</td></tr><tr><td class="mono">0df6:002c</td><td>Sitecom2</td></tr><tr><td class="mono">0df6:002d</td><td>Sitecom3</td></tr><tr><td class="mono">0df6:003b</td><td>Sitecom4</td></tr><tr><td class="mono">0df6:0062</td><td>Sitecom21</td></tr><tr><td class="mono">0e66:0001</td><td>Hawking-1</td></tr><tr><td class="mono">0e66:0002</td><td>Hawking-2</td></tr><tr><td class="mono">0e66:0003</td><td>Hawking-3</td></tr><tr><td class="mono">0e66:0004</td><td>Hawking-4</td></tr><tr><td class="mono">0e66:0009</td><td>Hawking-HWUN2-1</td></tr><tr><td class="mono">0e66:000a</td><td>Hawking-HWUN2-2</td></tr><tr><td class="mono">0e66:000b</td><td>Hawking-HWDN2-1</td></tr><tr><td class="mono">0e66:000c</td><td>Hawking-HWDN2-2</td></tr><tr><td class="mono">0e66:0020</td><td>Hawking-HD45U-1</td></tr><tr><td class="mono">0e66:0021</td><td>Hawking-HD45U-2</td></tr><tr><td class="mono">13d3:3247</td><td>AzureWave1</td></tr><tr><td class="mono">13d3:3262</td><td>AzureWave2</td></tr><tr><td class="mono">148f:2870</td><td>Ralink</td></tr><tr><td class="mono">14b2:3c06</td><td>Conceptronic</td></tr><tr><td class="mono">14b2:3c07</td><td>ALPHA1</td></tr><tr><td class="mono">14b2:3c12</td><td>AnyGate</td></tr><tr><td class="mono">14b2:3c23</td><td>Airlink1</td></tr><tr><td class="mono">14b2:3c25</td><td>Corega2, Draytek</td></tr><tr><td class="mono">14b2:3c27</td><td>Airlink2</td></tr><tr><td class="mono">157e:300e</td><td>SMC-2, StudioFly</td></tr><tr><td class="mono">15a9:0006</td><td>NewerTech, Sparklan</td></tr><tr><td class="mono">1740:0605</td><td>LevelOne-1</td></tr><tr><td class="mono">1740:0615</td><td>LevelOne-2</td></tr><tr><td class="mono">1740:9701</td><td>EnGenius-1</td></tr><tr><td class="mono">1740:9702</td><td>EnGenius-2</td></tr><tr><td class="mono">1740:9703</td><td>EnGenius-3</td></tr><tr><td class="mono">1740:9707</td><td>EnGenius-9707</td></tr><tr><td class="mono">1740:9708</td><td>EnGenius-9708</td></tr><tr><td class="mono">1740:9709</td><td>EnGenius-9709</td></tr><tr><td class="mono">1761:0b05</td><td>ASUS5</td></tr><tr><td class="mono">177f:0302</td><td>Ralink1</td></tr><tr><td class="mono">18c5:0008</td><td>AMIT</td></tr><tr><td class="mono">18c5:0011</td><td>Corega5</td></tr><tr><td class="mono">18c5:0012</td><td>Corega6</td></tr><tr><td class="mono">18e8:6259</td><td>QCom</td></tr><tr><td class="mono">1b75:2770</td><td>Edimax-AirLive-2</td></tr><tr><td class="mono">1b75:2870</td><td>Edimax-AirLive-1</td></tr><tr><td class="mono">1b75:3072</td><td>Abocom-AirLive-Ovislink</td></tr><tr><td class="mono">2001:3c15</td><td>ALPHA4</td></tr><tr><td class="mono">2001:3c19</td><td>ALPHA5</td></tr><tr><td class="mono">2001:3c1a</td><td>ALPHA6</td></tr><tr><td class="mono">2001:3c1b</td><td>ALPHA7</td></tr><tr><td class="mono">2001:3c1c</td><td>ALPHA8</td></tr><tr><td class="mono">2001:3c1d</td><td>ALPHA9</td></tr><tr><td class="mono">2001:3c20</td><td>ALPHA12</td></tr><tr><td class="mono">2001:3c21</td><td>ALPHA13</td></tr><tr><td class="mono">2001:3c22</td><td>ALPHA14</td></tr><tr><td class="mono">2001:3c24</td><td>ALPHA15</td></tr><tr><td class="mono">2019:ab25</td><td>AboCom4</td></tr><tr><td class="mono">2019:ed10</td><td>Edimax-2</td></tr><tr><td class="mono">2019:ed14</td><td>Edimax-3</td></tr><tr><td class="mono">2019:ed15</td><td>PCI</td></tr><tr><td class="mono">7392:7711</td><td>Edmax3</td></tr><tr><td class="mono">7392:7717</td><td>Edmax1</td></tr><tr><td class="mono">7392:7718</td><td>Edmax2</td></tr><tr><td class="mono">7392:7722</td><td>Edmax4</td></tr><tr><td class="mono">7392:7733</td><td>Edmax5</td></tr><tr><td class="mono">7392:c711</td><td>Edimax-Devolo</td></tr></tbody></table></details>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Good to know</h2>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">Intel / Hackintosh only</h3><p>The kexts are x86_64. On Apple Silicon the app installs but finds no driver.</p></div>
+    <div class="card"><h3 style="margin-top:0">One driver at a time</h3><p>Do not load the original RT2870 driver (IOUSBFamily or OCLP) or macOS-MTK-WIFI together with this one: they match the same dongles.</p></div>
+    <div class="card"><h3 style="margin-top:0">Security modes</h3><p>WEP, WPA3-SAE and WPA2-Enterprise networks are listed as unsupported.</p></div>
+  </div>
+  <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+    <div>Test new builds from a USB stick EFI first. Report results for your dongle on the <a href="https://github.com/chris1111/MTUSBLegacy/issues" target="_blank" rel="noopener">GitHub issues</a> page so it can join the tested list.</div></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>Wireless MTUSBLegacy-WIFI &middot; MTUSBLegacy shim and MTUSBWiFiBar by chris1111 &middot; RT2870USBWirelessDriver &copy; MediaTek / Ralink</div>
+  <div style="display:flex;gap:10px"><a class="btn ghost small" href="Support_Donate.html">Donate</a><a class="btn primary small" href="https://github.com/chris1111/MTUSBLegacy" target="_blank" rel="noopener">github.com/chris1111/MTUSBLegacy</a></div>
+</div></footer>
+
+<script>
+(function(){
+  var q=document.getElementById('q'); if(!q) return;
+  q.addEventListener('input',function(){
+    var v=q.value.trim().toLowerCase();
+    document.querySelectorAll('details.dev').forEach(function(d){
+      var hits=0;
+      d.querySelectorAll('tbody tr').forEach(function(tr){
+        var m=!v||tr.textContent.toLowerCase().indexOf(v)>=0;
+        tr.classList.toggle('hide',!m); if(m) hits++;
+      });
+      d.style.display=hits?'':'none';
+      d.open=!!v&&hits>0;
+    });
+  });
+})();
+</script>
+</body>
+</html>

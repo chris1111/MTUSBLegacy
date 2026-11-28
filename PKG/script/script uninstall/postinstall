@@ -1,0 +1,32 @@
+#!/bin/bash
+# script for Mount EFI 
+# chris1111 
+
+
+#select
+
+DEST_VOL="${3}"
+if [[ $(mount | awk '$3 == "/Volumes/EFI" {print $3}') != "" ]]; then
+ hdiutil Unmount "/Volumes/EFI"
+fi
+
+if [[ $(mount | awk '$3 == "/Volumes/ESP" {print $3}') != "" ]]; then
+ hdiutil Unmount "/Volumes/ESP"
+fi
+sleep 3
+./MountESP /"$3"/
+sleep 2
+rm -rf /Volumes/ESP/EFI/OC/kexts/MTUSBLegacy.kext
+rm -rf /Volumes/ESP/EFI/OC/kexts/RT2870USBWirelessDriver.kext
+rm -rf /Volumes/ESP/EFI/CLOVER/kexts/Other/MTUSBLegacy.kext
+rm -rf /Volumes/ESP/EFI/CLOVER/kexts/Other/RT2870USBWirelessDriver.kext
+# Remove link to the partition that contain the EFI folder
+rm -rf "${DEST_VOL}"/EFIROOTDIR
+killall -c MTUSBWiFiBar
+rm -rf "/Applications/MTUSBWiFiBar.app"
+rm -rf ~/Library/"Application Support"/MTUSBWiFiBar
+rm -rf ~/Library/"Application Support"/MTUSBWiFiBar.instance.lock
+rm -rf ~/Library/Logs/MTUSBWiFiBar.log
+rm -rf ~/Library/Preferences/com.chris1111.MTUSBWiFiBar.plist
+rm -rf "/Library/LaunchAgents/MTK.Software.plist"
+echo "Uninstall Complete."

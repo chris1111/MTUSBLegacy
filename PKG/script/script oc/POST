@@ -1,0 +1,49 @@
+#!/bin/bash
+#
+# By chris1111
+# Script config Wifi Mediatek
+#
+
+arrays=$(/usr/libexec/plistbuddy -c "Print Kernel:Add" /Volumes/ESP/EFI/OC/config.plist |grep -ac Dict)
+index=$((arrays - 1))
+
+if [ $(/usr/libexec/PlistBuddy -c "Print :Kernel:Add" /Volumes/ESP/EFI/OC/config.plist | grep -c "MTUSBLegacy.kext") -gt 0 ]; then
+	while [ $index -ge 0 ]; do
+		if [[ $(/usr/libexec/PlistBuddy -c "Print ':Kernel:Add:$index'" /Volumes/ESP/EFI/OC/config.plist | grep -ac "MTUSBLegacy.kext" ) -ge 1 ]]; then
+			/usr/libexec/plistbuddy -c "Delete ':Kernel:Add:$index'" /Volumes/ESP/EFI/OC/config.plist
+			index=$((index - 1))
+		else
+			index=$((index - 1))
+		fi
+	done
+	echo " "
+	echo "Removed MTUSBLegacy.kext in /Volumes/ESP/EFI/OC/config.plist"
+fi
+
+sleep 2
+
+# the first loop left index at -1: count the entries again
+arrays=$(/usr/libexec/plistbuddy -c "Print Kernel:Add" /Volumes/ESP/EFI/OC/config.plist |grep -ac Dict)
+index=$((arrays - 1))
+
+if [ $(/usr/libexec/PlistBuddy -c "Print :Kernel:Add" /Volumes/ESP/EFI/OC/config.plist | grep -c "RT2870USBWirelessDriver.kext") -gt 0 ]; then
+	while [ $index -ge 0 ]; do
+		if [[ $(/usr/libexec/PlistBuddy -c "Print ':Kernel:Add:$index'" /Volumes/ESP/EFI/OC/config.plist | grep -ac "RT2870USBWirelessDriver.kext" ) -ge 1 ]]; then
+			/usr/libexec/plistbuddy -c "Delete ':Kernel:Add:$index'" /Volumes/ESP/EFI/OC/config.plist
+			index=$((index - 1))
+		else
+			index=$((index - 1))
+		fi
+	done
+	echo " "
+	echo "Removed RT2870USBWirelessDriver.kext in /Volumes/ESP/EFI/OC/config.plist"
+fi
+
+sleep 2
+
+/usr/libexec/PlistBuddy -c "Merge './Plist-Buddy' Kernel:Add" /Volumes/ESP/EFI/OC/config.plist
+sleep 2
+echo "Add MTUSBLegacy.kext, RT2870USBWirelessDriver.kext in /Volumes/ESP/EFI/OC/config.plist"
+
+
+exit 0

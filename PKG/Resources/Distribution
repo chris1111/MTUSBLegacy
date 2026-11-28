@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-script minSpecVersion="1.000000" authoringTool="com.apple.pkgbuild" authoringToolVersion="681">
+    <title>MTUSBLegacy</title>
+    <options customize="always" allow-external-scripts="no"/>
+    <domains enable_anywhere="true"/>
+    <background file="background.png" alignment="center" scaling="tofit"/>
+    <background-darkAqua file="background.png" alignment="center" scaling="tofit"/>
+    <welcome file="Welcome.rtfd"/>
+    <readme file="Support.rtfd"/>
+    <conclusion file="Conclusion.rtfd"/>
+    <choices-outline>
+        <line choice="ocInstall"/>
+        <line choice="cloverInstall"/>
+        <line choice="uninstall"/>
+    </choices-outline>
+    <choice id="ocInstall" title="OpenCore MTUSBLegacy-WIFI" description="Install ➔ /ESP/EFI/OC/MTUSBLegacy.kext, RT2870USBWirelessDriver.kext. Install ➔ /Applications/MTUSBWiFiBar.app ➔ /Library/LaunchAgents/MTK.Software.plist" start_selected="true" selected="!(choices['cloverInstall'].selected || choices['uninstall'].selected)" enabled="!choices['uninstall'].selected">
+        <pkg-ref id="com.MTUSBLegacy-WIFI.statusbarapp.pkg"/>
+        <pkg-ref id="com.MTUSBLegacy-WIFI.Agents.pkg"/>
+        <pkg-ref id="com.MTUSBLegacy-WIFI.EFIFOLDEROC.pkg"/>
+    </choice>
+    <choice id="cloverInstall" title="Clover MTUSBLegacy-WIFI" description="Install ➔ /ESP/EFI/CLOVER/MTUSBLegacy.kext, RT2870USBWirelessDriver.kext. Install ➔ /Applications/MTUSBWiFiBar.app ➔ /Library/LaunchAgents/MTK.Software.plist" start_selected="false" selected="!(choices['ocInstall'].selected || choices['uninstall'].selected)" enabled="!choices['uninstall'].selected">
+        <pkg-ref id="com.MTUSBLegacy-WIFI.statusbarapp.pkg"/>
+        <pkg-ref id="com.MTUSBLegacy-WIFI.Agents.pkg"/>
+        <pkg-ref id="com.MTUSBLegacy-WIFI.EFIFOLDERCLOVER.pkg"/>
+    </choice>
+    <choice id="EFIFOLDERCLOVER" title="Clover MTUSBLegacy-WIFI" start_visible="false">
+        <pkg-ref id="com.MTUSBLegacy-WIFI.EFIFOLDERCLOVER.pkg"/>
+    </choice>
+    <choice id="uninstall" title="Uninstall Utility" description="Uninstall ➔ /Applications/MTUSBWiFiBar.app ➔ /Library/LaunchAgents/MTK.Software.plist WARNING: You Uninstall ➔ /EFI/OC/kexts/MTUSBLegacy.kext, RT2870USBWirelessDriver.kext, Uninstall ➔ /EFI/CLOVER/kexts/Other/MTUSBLegacy.kext, RT2870USBWirelessDriver.kext " start_selected="false" selected="!(choices['ocInstall'].selected || choices['cloverInstall'].selected)">
+        <pkg-ref id="com.MTUSBLegacy-WIFI.uninstall.pkg"/>
+    </choice>
+    <pkg-ref id="com.MTUSBLegacy-WIFI.statusbarapp.pkg" installKBytes="7276" version="1.0" auth="Root" onConclusion="RequireRestart">#statusbarapp.pkg</pkg-ref>
+    <pkg-ref id="com.MTUSBLegacy-WIFI.Agents.pkg" installKBytes="4" version="1.0" auth="Root" onConclusion="RequireRestart">#agents.pkg</pkg-ref>
+    <pkg-ref id="com.MTUSBLegacy-WIFI.EFIFOLDEROC.pkg" installKBytes="16072" version="1.0" auth="Root" onConclusion="RequireRestart">#efifolderoc.pkg</pkg-ref>
+    <pkg-ref id="com.MTUSBLegacy-WIFI.EFIFOLDERCLOVER.pkg" installKBytes="16072" version="1.0" auth="Root" onConclusion="RequireRestart">#efifolderclover.pkg</pkg-ref>
+    <pkg-ref id="com.MTUSBLegacy-WIFI.uninstall.pkg" installKBytes="0" version="1.0" auth="Root">#uninstall.pkg</pkg-ref>
+</installer-script>

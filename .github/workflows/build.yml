@@ -1,0 +1,68 @@
+name: Build Wireless MTUSBLegacy-WIFI
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          xcrun --sdk macosx --show-sdk-path
+
+      - name: Build kexts, app and package
+        run: |
+          chmod +x ./Create_Build.tool
+          ./Create_Build.tool
+
+      - name: Check the build output
+        run: |
+          set -e
+          R=Build/Release
+          for f in MTUSBLegacy.kext RT2870USBWirelessDriver.kext MTUSBWiFiBar.app \
+                   "Wireless MTUSBLegacy-WIFI.pkg" index.html Support_Donate.html; do
+            [ -e "$R/$f" ] || { echo "missing: $f"; exit 1; }
+          done
+          ls -la "$R"
+
+      - name: Zip the release
+        run: |
+          cd Build/Release
+          ditto -c -k --sequesterRsrc --keepParent "Wireless MTUSBLegacy-WIFI.pkg" ../../Wireless-MTUSBLegacy-WIFI-pkg.zip
+          mkdir -p ../Kexts && cp -R MTUSBLegacy.kext RT2870USBWirelessDriver.kext ../Kexts/
+          ditto -c -k --sequesterRsrc --keepParent ../Kexts ../../MTUSBLegacy-Kexts.zip
+          ditto -c -k --sequesterRsrc --keepParent MTUSBWiFiBar.app ../../MTUSBWiFiBar.zip
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Wireless-MTUSBLegacy-WIFI
+          path: |
+            Wireless-MTUSBLegacy-WIFI-pkg.zip
+            MTUSBLegacy-Kexts.zip
+            MTUSBWiFiBar.zip
+            Build/Release/index.html
+            Build/Release/Support_Donate.html
+
+      - name: Publish GitHub release (tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Wireless MTUSBLegacy-WIFI ${{ github.ref_name }}
+          files: |
+            Wireless-MTUSBLegacy-WIFI-pkg.zip
+            MTUSBLegacy-Kexts.zip
+            MTUSBWiFiBar.zip

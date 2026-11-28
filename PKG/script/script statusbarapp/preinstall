@@ -1,0 +1,9 @@
+#!/bin/sh
+# By chris1111 - preinstall for MTUSBWiFiBar
+#
+
+. /etc/rc.common
+
+echo "PreInstall_UI.command"
+killall -c MTUSBWiFiBar 2>/dev/null
+echo "PreInstall_UI Complete."
