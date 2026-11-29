@@ -43,3 +43,5 @@
 "No RT2870USBWirelessDriver service found. Load MTUSBLegacy and the RT2870 driver, or plug the dongle in." = "No RT2870USBWirelessDriver service found. Load MTUSBLegacy and the RT2870 driver, or plug the dongle in.";
 
 "Disconnected - press Connect to rejoin" = "Disconnected - press Connect to rejoin";
+
+"Signal" = "Signal";

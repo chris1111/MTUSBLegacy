@@ -39,3 +39,5 @@
 "Joining \"%@\" - not connected yet%@" = "Verbindung zu „%@“ - noch nicht verbunden%@";
 "Dongle ready - not connected%@" = "Dongle bereit - nicht verbunden%@";
 " (driver %@)" = " (Treiber %@)";
+
+"Signal" = "Signal";

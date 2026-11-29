@@ -39,3 +39,5 @@
 "Joining \"%@\" - not connected yet%@" = "Verbinden met “%@” - nog niet verbonden%@";
 "Dongle ready - not connected%@" = "Dongle klaar - niet verbonden%@";
 " (driver %@)" = " (driver %@)";
+
+"Signal" = "Signal";

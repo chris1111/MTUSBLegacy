@@ -43,3 +43,5 @@
 "No RT2870USBWirelessDriver service found. Load MTUSBLegacy and the RT2870 driver, or plug the dongle in." = "Aucun service RT2870USBWirelessDriver trouvé. Chargez MTUSBLegacy et le driver RT2870, ou branchez le dongle.";
 
 "Disconnected - press Connect to rejoin" = "Déconnecté - choisissez Connect pour rejoindre le réseau";
+
+"Signal" = "Signal";

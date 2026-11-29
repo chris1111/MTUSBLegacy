@@ -39,3 +39,5 @@
 "Joining \"%@\" - not connected yet%@" = "正在连接“%@” - 尚未连接%@";
 "Dongle ready - not connected%@" = "适配器就绪 - 未连接%@";
 " (driver %@)" = " (驱动程序 %@)";
+
+"Signal" = "信号";

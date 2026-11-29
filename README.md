@@ -18,8 +18,20 @@ driver `RT2870USBWirelessDriver.kext` 5.0.1 load on macOS versions without IOUSB
 Project page: [chris1111.github.io/MTUSBLegacy](https://chris1111.github.io/MTUSBLegacy/) - Release 1.0.3
 
 ## Supported chipsets
-MT7612U (MT7662), MT7610U (MT7610 / MT7630 / MT7650), MT7601U, RT5572, RT5372, RT5370,
-RT3573, RT3572, RT3370, RT3072, RT3071, RT3070, RT8070, RT2870, RT2770, RT2070.
+> **Important - 5 GHz only.** The vendor driver `RT2870USBWirelessDriver.kext` 5.0.1 only has
+> 5 GHz channel tables (`BuildChannelList` builds channels 36-165, there is no 2.4 GHz list).
+> The adapter scans and connects on **5 GHz networks only**, and adapters with a 2.4 GHz-only
+> chip find no network at all.
+>
+> **iPhone / iPad Personal Hotspot:** turn **OFF** "Maximize Compatibility" (Settings > Personal
+> Hotspot). With it ON the hotspot moves to 2.4 GHz and does not appear in MTUSBWiFiBar.
+
+Works (5 GHz): MT7612U (MT7662), MT7610U (MT7610 / MT7650), RT5572, RT3573, RT3572,
+and RT2870 / RT2770 adapters built with the dual-band radio (RT2850 / RT2750).
+
+Does not work (2.4 GHz-only chips): MT7601U, MT7630, RT5372, RT5370, RT3370, RT3072, RT3071,
+RT3070, RT8070, RT2070, and RT2870 / RT2770 adapters with the 2.4 GHz radio (RT2820 / RT2720).
+
 236 USB IDs - see [SUPPORTED_DEVICES.md](SUPPORTED_DEVICES.md).
 
 Tested:
@@ -38,55 +50,55 @@ change the chip between hardware revisions. Full list of the 236 IDs:
 <details>
 <summary>Show the list (47 adapters)</summary>
 
-| Adapter | USB ID | Chip |
-|---|---|---|
-| ASUS USB-AC54 | 0b05:1833 | MT7612U |
-| ASUS USB-AC55 | 0b05:17eb | MT7612U |
-| ASUS USB-N53 (rev B1) | 0b05:180b | MT7612U |
-| Alfa AWUS036ACM, Aukey USB-AC1200 | 0e8d:7612 | MT7612U |
-| Netgear A6210 | 0846:9053 | MT7612U |
-| ASUS USB-AC50 | 0b05:17db | MT7610U |
-| ASUS USB-AC51 | 0b05:17d1 | MT7610U |
-| AboCom AU7212 | 07b8:7610 | MT7610U |
-| Alfa AWUS036ACHM, Aukey WF-R3 / WF-R5, Sabrent NTWLAC | 0e8d:7610 | MT7610U |
-| D-Link DWA-171 | 07d1:3d02 | MT7610U |
-| Edimax EW-7711MAC | 7392:a711 | MT7610U |
-| Generic MT7610U (reference) | 148f:7610 | MT7610U |
-| Linksys AE6000 | 13b1:003e | MT7610U |
-| Planex GW-450D | 2019:ab31 | MT7610U |
-| TP-Link Archer T1U | 2357:0105 | MT7610U |
-| TP-Link Archer T2UH, TP-Link TL-WDN5200 | 148f:761a | MT7610U |
-| TP-Link Archer T2UHP | 2357:010b | MT7610U |
-| TP-Link Archer T2UHP (US) | 2357:0123 | MT7610U |
-| TRENDnet TEW-806UBH | 20f4:806b | MT7610U |
-| ZyXEL NWD6505 | 0586:3425 | MT7610U |
-| Generic MT7601U 150 Mbps dongles | 148f:7601 | MT7601U |
-| Generic MT7601U 150 Mbps dongles | 148f:760b | MT7601U |
-| Generic RT5572 dongles | 148f:5572 | RT5572 |
-| Generic RT5372 dongles | 148f:5372 | RT5372 |
-| Generic RT5370 dongles | 148f:5370 | RT5370 |
-| Generic RT3573 dongles | 148f:3573 | RT3573 |
-| Generic RT3572 dongles | 148f:3572 | RT3572 |
-| Generic RT3370 dongles | 148f:3370 | RT3370 |
-| Generic RT3072 dongles | 148f:3072 | RT3072 |
-| Generic RT3071 dongles | 148f:3071 | RT3071 |
-| Alfa AWUS036NH, Alfa AWUS036NEH, generic RT3070 dongles | 148f:3070 | RT3070 |
-| Linksys WUSB100 (v2) | 1737:0078 | RT3070 |
-| Generic RT8070 dongles | 148f:8070 | RT8070 |
-| Alfa AWUS050NH (v1) | 148f:2770 | RT2770 |
-| D-Link DWA-137 | 07d1:3317 | RT2870 |
-| D-Link DWA-140 | 07d1:3c09 | RT2870 |
-| D-Link DWA-160 | 07d1:3c11 | RT2870 |
-| Linksys WUSB100 (v1) | 1737:0070 | RT2870 |
-| Linksys WUSB600N (v1) | 1737:0071 | RT2870 |
-| Generic RT2070 dongles | 148f:2070 | RT2070 |
-| Belkin F5D8053 | 050d:8053 | RT28xx / RT30xx |
-| Edimax EW-7717Un | 7392:7717 | RT28xx / RT30xx |
-| Edimax EW-7718Un | 7392:7718 | RT28xx / RT30xx |
-| Edimax EW-7722UTn | 7392:7722 | RT28xx / RT30xx |
-| Edimax EW-7733UnD | 7392:7733 | RT28xx / RT30xx |
-| Generic RT2870 dongles | 148f:2870 | RT28xx / RT30xx |
-| devolo WiFi ac Stick | 7392:c711 | RT28xx / RT30xx |
+| Adapter | USB ID | Chip | Works (5 GHz) |
+|---|---|---|---|
+| ASUS USB-AC54 | 0b05:1833 | MT7612U | Yes |
+| ASUS USB-AC55 | 0b05:17eb | MT7612U | Yes |
+| ASUS USB-N53 (rev B1) | 0b05:180b | MT7612U | Yes |
+| Alfa AWUS036ACM, Aukey USB-AC1200 | 0e8d:7612 | MT7612U | Yes |
+| Netgear A6210 | 0846:9053 | MT7612U | Yes |
+| ASUS USB-AC50 | 0b05:17db | MT7610U | Yes |
+| ASUS USB-AC51 | 0b05:17d1 | MT7610U | Yes |
+| AboCom AU7212 | 07b8:7610 | MT7610U | Yes |
+| Alfa AWUS036ACHM, Aukey WF-R3 / WF-R5, Sabrent NTWLAC | 0e8d:7610 | MT7610U | Yes |
+| D-Link DWA-171 | 07d1:3d02 | MT7610U | Yes |
+| Edimax EW-7711MAC | 7392:a711 | MT7610U | Yes |
+| Generic MT7610U (reference) | 148f:7610 | MT7610U | Yes |
+| Linksys AE6000 | 13b1:003e | MT7610U | Yes |
+| Planex GW-450D | 2019:ab31 | MT7610U | Yes |
+| TP-Link Archer T1U | 2357:0105 | MT7610U | Yes |
+| TP-Link Archer T2UH, TP-Link TL-WDN5200 | 148f:761a | MT7610U | Yes |
+| TP-Link Archer T2UHP | 2357:010b | MT7610U | Yes |
+| TP-Link Archer T2UHP (US) | 2357:0123 | MT7610U | Yes |
+| TRENDnet TEW-806UBH | 20f4:806b | MT7610U | Yes |
+| ZyXEL NWD6505 | 0586:3425 | MT7610U | Yes |
+| Generic MT7601U 150 Mbps dongles | 148f:7601 | MT7601U | No (2.4 GHz only) |
+| Generic MT7601U 150 Mbps dongles | 148f:760b | MT7601U | No (2.4 GHz only) |
+| Generic RT5572 dongles | 148f:5572 | RT5572 | Yes |
+| Generic RT5372 dongles | 148f:5372 | RT5372 | No (2.4 GHz only) |
+| Generic RT5370 dongles | 148f:5370 | RT5370 | No (2.4 GHz only) |
+| Generic RT3573 dongles | 148f:3573 | RT3573 | Yes |
+| Generic RT3572 dongles | 148f:3572 | RT3572 | Yes |
+| Generic RT3370 dongles | 148f:3370 | RT3370 | No (2.4 GHz only) |
+| Generic RT3072 dongles | 148f:3072 | RT3072 | No (2.4 GHz only) |
+| Generic RT3071 dongles | 148f:3071 | RT3071 | No (2.4 GHz only) |
+| Alfa AWUS036NH, Alfa AWUS036NEH, generic RT3070 dongles | 148f:3070 | RT3070 | No (2.4 GHz only) |
+| Linksys WUSB100 (v2) | 1737:0078 | RT3070 | No (2.4 GHz only) |
+| Generic RT8070 dongles | 148f:8070 | RT8070 | No (2.4 GHz only) |
+| Alfa AWUS050NH (v1) | 148f:2770 | RT2770 | Yes |
+| D-Link DWA-137 | 07d1:3317 | RT2870 | No (2.4 GHz only) |
+| D-Link DWA-140 | 07d1:3c09 | RT2870 | No (2.4 GHz only) |
+| D-Link DWA-160 | 07d1:3c11 | RT2870 | Yes |
+| Linksys WUSB100 (v1) | 1737:0070 | RT2870 | No (2.4 GHz only) |
+| Linksys WUSB600N (v1) | 1737:0071 | RT2870 | Yes |
+| Generic RT2070 dongles | 148f:2070 | RT2070 | No (2.4 GHz only) |
+| Belkin F5D8053 | 050d:8053 | RT28xx / RT30xx | No (2.4 GHz only) |
+| Edimax EW-7717Un | 7392:7717 | RT28xx / RT30xx | No (2.4 GHz only) |
+| Edimax EW-7718Un | 7392:7718 | RT28xx / RT30xx | No (2.4 GHz only) |
+| Edimax EW-7722UTn | 7392:7722 | RT28xx / RT30xx | No (2.4 GHz only) |
+| Edimax EW-7733UnD | 7392:7733 | RT28xx / RT30xx | Yes |
+| Generic RT2870 dongles | 148f:2870 | RT28xx / RT30xx | Only if dual-band |
+| devolo WiFi ac Stick | 7392:c711 | RT28xx / RT30xx | Yes |
 
 </details>
 
@@ -98,7 +110,7 @@ actually work. If you try an adapter - working or not - please
 - the adapter brand and model (and hardware revision if printed on it),
 - its USB ID from System Information > USB (for example `148f:5370`),
 - your macOS version and bootloader (OpenCore or Clover),
-- the result: scan, connection, 5 GHz if the adapter has it, LED, wake from sleep,
+- the result: scan, connection (5 GHz networks), LED, wake from sleep,
 - if something fails, `~/Library/Logs/MTUSBWiFiBar.log` (MTUSBWiFiBar > Reveal Log).
 
 Every report is added to the tested list, so the next user knows what to buy.
@@ -152,6 +164,10 @@ Check that both are loaded: `kextstat | grep -i -E "MTUSB|Ralink"`
 - x86_64 kexts: Intel Macs and Hackintosh only.
 - Do not load the original RT2870 driver (IOUSBFamily or OCLP) or macOS-MTK-WIFI at the same
   time: they match the same dongles.
+- 5 GHz networks only (see Supported chipsets): 2.4 GHz networks never appear in the list.
+- **iPhone / iPad Personal Hotspot: turn OFF "Maximize Compatibility"** (Settings > Personal
+  Hotspot). With it ON the hotspot moves to 2.4 GHz and the adapter cannot see it. Keep the
+  Personal Hotspot screen open while you scan.
 - WEP, WPA3-SAE and WPA2-Enterprise networks are not supported.
 - For any bug choose Reveal Log in MTUSBWiFiBar and attach `~/Library/Logs/MTUSBWiFiBar.log`.
 

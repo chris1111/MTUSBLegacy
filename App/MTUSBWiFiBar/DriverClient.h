@@ -67,6 +67,8 @@ extern NSString * const MWBDriverErrorDomain;
 @property (nonatomic, readonly, copy, nullable) NSString *adapterMAC;
 @property (nonatomic, readonly) NSTimeInterval openedAt;
 @property (nonatomic, readonly) BOOL lastPollFailed;
+/* YES: the next survey writes every raw entry (SSID, BSSID, channel, RSSI, security) to the log. */
+@property (atomic, assign) BOOL logNextSurvey;
 
 - (BOOL)openConnection:(NSString * _Nullable * _Nullable)errorDetail;
 - (void)closeConnection;

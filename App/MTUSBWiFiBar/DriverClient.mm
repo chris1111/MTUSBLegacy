@@ -463,6 +463,9 @@ static NSString *RTKextVersion(NSString *bundleID) {
     const uint8_t *p = (const uint8_t *)all.bytes;
     size_t total = all.length, o = 0;
     NSMutableDictionary<NSString *, MWBNetworkEntry *> *best = [NSMutableDictionary dictionary];
+    BOOL listAll = self.logNextSurvey || !_dumpedFirstBss;
+    self.logNextSurvey = NO;
+    NSMutableString *listing = listAll ? [NSMutableString string] : nil;
     for (uint32_t i = 0; i < items && i < 256 && o + BSS_OFF_IES <= total; i++) {
         uint32_t len = rd32(p + o + BSS_OFF_LENGTH);
         if (len < BSS_OFF_IES || o + len > total) {
@@ -479,6 +482,22 @@ static NSString *RTKextVersion(NSString *bundleID) {
         uint32_t slen = rd32(e + BSS_OFF_SSID_LEN);
         uint32_t ieLen = rd32(e + BSS_OFF_IE_LENGTH);
         o += len;
+        if (listing) {
+            const uint8_t *mac = e + BSS_OFF_MAC;
+            uint32_t sl = slen > 32 ? 0 : slen;
+            NSString *raw = [[NSString alloc] initWithBytes:e + BSS_OFF_SSID length:sl encoding:NSUTF8StringEncoding]
+                         ?: [[NSString alloc] initWithBytes:e + BSS_OFF_SSID length:sl encoding:NSISOLatin1StringEncoding];
+            RTSecurity ls; memset(&ls, 0, sizeof(ls));
+            if (ieLen > BSS_FIXED_IES && BSS_OFF_IES + ieLen <= len)
+                ls = RTParseIEs(e + BSS_OFF_IES + BSS_FIXED_IES, ieLen - BSS_FIXED_IES);
+            [listing appendFormat:@"\n    #%-2u \"%@\" %02x:%02x:%02x:%02x:%02x:%02x ch %-3u %4d dBm infra %u priv %u rsn %d psk %d sae-only %d wpa %d pmf-req %d%@",
+                i, sl ? (raw ?: @"<undecodable>") : @"<hidden>",
+                mac[0], mac[1], mac[2], mac[3], mac[4], mac[5],
+                RTChannelFromKHz(rd32(e + BSS_OFF_DSCONFIG)), (int32_t)rd32(e + BSS_OFF_RSSI),
+                rd32(e + BSS_OFF_INFRA_MODE), rd32(e + BSS_OFF_PRIVACY),
+                ls.rsn, ls.rsnPSK, ls.rsnSAEOnly, ls.wpa, ls.mfpRequired,
+                (sl == 0 ? @"  -> skipped (hidden)" : (rd32(e + BSS_OFF_INFRA_MODE) != 1 ? @"  -> skipped (ad-hoc)" : @""))];
+        }
         if (slen == 0 || slen > 32) continue;                /* hidden or invalid */
         if (rd32(e + BSS_OFF_INFRA_MODE) != 1) continue;      /* ad-hoc */
         NSString *name = [[NSString alloc] initWithBytes:e + BSS_OFF_SSID length:slen encoding:NSUTF8StringEncoding]
@@ -517,6 +536,7 @@ static NSString *RTKextVersion(NSString *bundleID) {
         MWBNetworkEntry *old = best[name];
         if (!old || n.rssiDbm > old.rssiDbm) best[name] = n;
     }
+    if (listing) MWBLog(@"survey listing (%u raw entries, %lu networks):%@", items, (unsigned long)best.count, listing);
     _lastSurvey = [best copy];
     return [best.allValues sortedArrayUsingComparator:^NSComparisonResult(MWBNetworkEntry *a, MWBNetworkEntry *b) {
         return a.rssiDbm > b.rssiDbm ? NSOrderedAscending : (a.rssiDbm < b.rssiDbm ? NSOrderedDescending : NSOrderedSame);

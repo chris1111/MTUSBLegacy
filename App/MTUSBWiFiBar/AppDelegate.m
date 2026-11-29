@@ -367,6 +367,37 @@ static void MWBLogKernelTail(void) {
     }
 }
 
+
+/* 1.0.4: signal meter row of the menu - "Signal: 78 %" with a row of small squares under it
+ * that fill up with the link quality (10 squares, one per 10 %). */
+@interface MWBSignalMeterView : NSView
+@property (nonatomic, assign) int32_t percent;
+@end
+
+@implementation MWBSignalMeterView
+- (BOOL)isFlipped { return YES; }
+- (void)drawRect:(NSRect)dirtyRect {
+    (void)dirtyRect;
+    int32_t p = self.percent < 0 ? 0 : (self.percent > 100 ? 100 : self.percent);
+    NSString *label = [NSString stringWithFormat:@"%@: %d %%", NSLocalizedString(@"Signal", nil), p];
+    NSDictionary *attrs = @{ NSFontAttributeName: [NSFont menuFontOfSize:0],
+                             NSForegroundColorAttributeName: [NSColor secondaryLabelColor] };
+    [label drawAtPoint:NSMakePoint(20, 3) withAttributes:attrs];
+
+    NSColor *on = p >= 60 ? [NSColor systemGreenColor]
+                : (p >= 30 ? [NSColor systemOrangeColor] : [NSColor systemRedColor]);
+    NSColor *off = [[NSColor tertiaryLabelColor] colorWithAlphaComponent:0.35];
+    NSInteger lit = (NSInteger)lround(p / 10.0);
+    if (p > 0 && lit == 0) lit = 1;                 /* a live link always shows one square */
+    const CGFloat side = 9, gap = 3, y = 23;
+    for (NSInteger i = 0; i < 10; i++) {
+        NSRect r = NSMakeRect(20 + i * (side + gap), y, side, side);
+        [(i < lit ? on : off) setFill];
+        [[NSBezierPath bezierPathWithRoundedRect:r xRadius:2 yRadius:2] fill];
+    }
+}
+@end
+
 @implementation AppDelegate
 
 #pragma mark Lifecycle
@@ -1371,6 +1402,14 @@ static void MWBLogKernelTail(void) {
     statusItem.tag = kTagStatusLine;
     statusItem.enabled = NO;
     [menu addItem:statusItem];
+    if (status && status.driverReachable && status.linked && !self.userDisconnected) {
+        NSMenuItem *meterItem = [[NSMenuItem alloc] initWithTitle:@"" action:nil keyEquivalent:@""];
+        MWBSignalMeterView *meter = [[MWBSignalMeterView alloc] initWithFrame:NSMakeRect(0, 0, 240, 38)];
+        meter.percent = status.rssiPercent;
+        meterItem.view = meter;
+        meterItem.enabled = NO;
+        [menu addItem:meterItem];
+    }
     if (!status || !status.driverReachable) {
         NSMenuItem *detailItem = [[NSMenuItem alloc] initWithTitle:[self statusDetailLine:status]
                                                             action:nil keyEquivalent:@""];
@@ -1738,6 +1777,7 @@ static void MWBLogKernelTail(void) {
 - (void)rescanNow:(nullable NSMenuItem *)sender {
     (void)sender;
     MWBLog(@"rescan requested");
+    self.driver.logNextSurvey = YES;
     dispatch_async(self.workQueue, ^{
         if (![self.driver isConnected]) {
             NSString *detail = nil;

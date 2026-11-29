@@ -39,3 +39,5 @@
 "Joining \"%@\" - not connected yet%@" = "“%@” ağına bağlanılıyor - henüz bağlı değil%@";
 "Dongle ready - not connected%@" = "Dongle hazır - bağlı değil%@";
 " (driver %@)" = " (sürücü %@)";
+
+"Signal" = "Sinyal";
