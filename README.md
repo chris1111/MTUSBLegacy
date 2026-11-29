@@ -1,4 +1,4 @@
-[![Build Wireless MTUSBLegacy-WIFI](https://github.com/chris1111/MTUSBLegacy/actions/workflows/build.yml/badge.svg)](https://github.com/chris1111/MTUSBLegacy/actions/workflows/build.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/chris1111/MTUSBLegacy/blob/main/LICENSE) [![pages-build-deployment](https://github.com/chris1111/MTUSBLegacy/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/chris1111/MTUSBLegacy/actions/workflows/pages/pages-build-deployment)
+[![Build Wireless MTUSBLegacy-WIFI](https://github.com/chris1111/Wireless-MTUSBLegacy-WIFI/actions/workflows/build.yml/badge.svg)](https://github.com/chris1111/Wireless-MTUSBLegacy-WIFI/actions/workflows/build.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/chris1111/Wireless-MTUSBLegacy-WIFI/blob/main/LICENSE) [![pages-build-deployment](https://github.com/chris1111/Wireless-MTUSBLegacy-WIFI/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/chris1111/Wireless-MTUSBLegacy-WIFI/actions/workflows/pages/pages-build-deployment)
 # Wireless MTUSBLegacy-WIFI
 
 MediaTek / Ralink USB Wi-Fi on macOS Big Sur 11 to Tahoe 26, without root patching.
@@ -7,15 +7,15 @@ MediaTek / Ralink USB Wi-Fi on macOS Big Sur 11 to Tahoe 26, without root patchi
 
 - [x] `Clone and build MTUSBLegacy-WIFI:` Requirement Xcode 26
 ```bash
-git clone https://github.com/chris1111/MTUSBLegacy.git && cd $HOME/MTUSBLegacy && ./Create_Build.tool
+git clone https://github.com/chris1111/Wireless-MTUSBLegacy-WIFI.git && cd $HOME/Wireless-MTUSBLegacy-WIFI && ./Create_Build.tool
 ```
-#### Download Release [MTUSBLegacy-WIFI](https://github.com/chris1111/MTUSBLegacy/releases) Use ➦ `Wireless MTUSBLegacy-WIFI.pkg`
+#### Download Release [MTUSBLegacy-WIFI](https://github.com/chris1111/Wireless-MTUSBLegacy-WIFI/releases) Use ➦ `Wireless MTUSBLegacy-WIFI.pkg`
 
 MTUSBLegacy is a legacy IOUSBFamily compatibility kext that lets the original MediaTek/Ralink
 driver `RT2870USBWirelessDriver.kext` 5.0.1 load on macOS versions without IOUSBFamily
 (Tahoe 26). MTUSBWiFiBar is the menu bar app that scans, joins and remembers networks.
 
-Project page: [chris1111.github.io/MTUSBLegacy](https://chris1111.github.io/MTUSBLegacy/) - Release 1.0.4
+Project page: [chris1111.github.io/Wireless-MTUSBLegacy-WIFI](https://chris1111.github.io/Wireless-MTUSBLegacy-WIFI/) - Release 1.0.4
 
 ## Supported chipsets
 Dual band (2.4 + 5 GHz): MT7612U (MT7662), MT7610U (MT7610 / MT7650), RT5572, RT3573, RT3572,
@@ -102,7 +102,7 @@ change the chip between hardware revisions. Full list of the 236 IDs:
 ## Tested your adapter? Tell us
 The supported list comes from the driver itself, but only real tests tell which adapters
 actually work. If you try an adapter - working or not - please
-[open a discussion](https://github.com/chris1111/MTUSBLegacy/discussions/new/choose) with:
+[open a discussion](https://github.com/chris1111/Wireless-MTUSBLegacy-WIFI/discussions/new/choose) with:
 
 - the adapter brand and model (and hardware revision if printed on it),
 - its USB ID from System Information > USB (for example `148f:5370`),

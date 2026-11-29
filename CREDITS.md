@@ -33,7 +33,7 @@ Wireless MTUSBLegacy-WIFI stands on the work of many people. Thank you.
   **ALFA Network** documentation and **WikiDevi / TechInfoDepot** - retail product names for
   the USB IDs in SUPPORTED_DEVICES.md.
 - Every user who reports a tested adapter in
-  [Discussions](https://github.com/chris1111/MTUSBLegacy/discussions).
+  [Discussions](https://github.com/chris1111/Wireless-MTUSBLegacy-WIFI/discussions).
 
 ## Project
 - **chris1111** - MTUSBLegacy, MTUSBWiFiBar, the installer and its 16 languages, testing.
