@@ -15,7 +15,7 @@ MTUSBLegacy is a legacy IOUSBFamily compatibility kext that lets the original Me
 driver `RT2870USBWirelessDriver.kext` 5.0.1 load on macOS versions without IOUSBFamily
 (Tahoe 26). MTUSBWiFiBar is the menu bar app that scans, joins and remembers networks.
 
-Project page: [chris1111.github.io/MTUSBLegacy](https://chris1111.github.io/MTUSBLegacy/) - Release 1.0.3
+Project page: [chris1111.github.io/MTUSBLegacy](https://chris1111.github.io/MTUSBLegacy/) - Release 1.0.4
 
 ## Supported chipsets
 Dual band (2.4 + 5 GHz): MT7612U (MT7662), MT7610U (MT7610 / MT7650), RT5572, RT3573, RT3572,
@@ -36,6 +36,7 @@ Tested:
 |---|---|---|---|
 | TP-Link Archer T2UH | 148f:761a | MT7610U | Tahoe 26.7.3 (OpenCore), Ventura 13 (Clover) - 2.4 + 5 GHz with 5.0.1.28 |
 | Alfa AWUS036ACM | 0e8d:7612 | MT7612U | Tahoe 26.7.3 (OpenCore), Ventura 13 (Clover) - 2.4 + 5 GHz with 5.0.1.28 |
+| TP-Link Archer T2UH (user report, HP EliteBook 840 G7) | 148f:761a | MT7610U | Tahoe 26.7.4 (OpenCore 1.0.9) - 2.4 + 5 GHz, release 1.0.4 |
 
 ## Known adapters
 Retail products known to use a supported USB ID (from the Linux driver tables and the makers'

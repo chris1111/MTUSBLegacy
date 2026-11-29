@@ -18,6 +18,7 @@ RT5370/RT5372/RT5572, RT8070, MT7601U, MT7610U (MT7610/MT7630/MT7650 "6x9x" firm
 |---|---|---|---|---|
 | TP-Link Archer T2UH | 148f:761a | MT7610U | Tahoe 26.7.3 (OpenCore), Ventura 13 (Clover) | Works (scan, WPA2, green LED; 2.4 + 5 GHz with 5.0.1.28) |
 | Alfa AWUS036ACM | 0e8d:7612 | MT7612U | Tahoe 26.7.3 (OpenCore), Ventura 13 (Clover) | Works (scan, WPA2, blue LED; 2.4 + 5 GHz with 5.0.1.28) |
+| TP-Link Archer T2UH (user report, HP EliteBook 840 G7) | 148f:761a | MT7610U | Tahoe 26.7.4 (OpenCore 1.0.9) | Works (scan 2.4 + 5 GHz, WPA2, auto-rejoin; release 1.0.4) |
 
 ## MT7612U (9) - 2.4 + 5 GHz
 
