@@ -9,7 +9,7 @@ MediaTek / Ralink USB Wi-Fi on macOS Big Sur 11 to Tahoe 26, without root patchi
 ```bash
 git clone https://github.com/chris1111/MTUSBLegacy.git && cd $HOME/MTUSBLegacy && ./Create_Build.tool
 ```
-Download Release [MTUSBLegacy-WIFI](https://github.com/chris1111/MTUSBLegacy/release)
+Download Release [MTUSBLegacy-WIFI](https://github.com/chris1111/MTUSBLegacy/releases)
 
 MTUSBLegacy is a legacy IOUSBFamily compatibility kext that lets the original MediaTek/Ralink
 driver `RT2870USBWirelessDriver.kext` 5.0.1 load on macOS versions without IOUSBFamily
