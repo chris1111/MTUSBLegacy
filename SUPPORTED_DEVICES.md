@@ -6,6 +6,9 @@ kext; the driver itself identifies the chip at runtime, so a name can be wrong.
 Known products come from the Linux driver tables and the makers' documentation; an empty
 cell means no confirmed retail name - reports are welcome.
 
+Bundled driver: the dual-band 5.0.1.28 build (2.4 + 5 GHz). The 5.0.1.35 build (TP-Link) has
+no 2.4 GHz channel list and only sees 5 GHz networks.
+
 Chip families handled by the driver: RT2070/RT2770/RT2870, RT3070/RT3071/RT3072/RT3370, RT3572/RT3573,
 RT5370/RT5372/RT5572, RT8070, MT7601U, MT7610U (MT7610/MT7630/MT7650 "6x9x" firmware), MT7612U (MT7662).
 
@@ -13,10 +16,10 @@ RT5370/RT5372/RT5572, RT8070, MT7601U, MT7610U (MT7610/MT7630/MT7650 "6x9x" firm
 
 | Dongle | USB ID | Chip | macOS | Result |
 |---|---|---|---|---|
-| TP-Link Archer T2UH | 148f:761a | MT7610U | Tahoe 26.7.3 (OpenCore), Ventura 13 (Clover) | Works (scan, WPA2, green LED) |
-| Alfa AWUS036ACM | 0e8d:7612 | MT7612U | Tahoe 26.7.3 (OpenCore), Ventura 13 (Clover) | Works (scan, WPA2, blue LED) |
+| TP-Link Archer T2UH | 148f:761a | MT7610U | Tahoe 26.7.3 (OpenCore), Ventura 13 (Clover) | Works (scan, WPA2, green LED; 2.4 + 5 GHz with 5.0.1.28) |
+| Alfa AWUS036ACM | 0e8d:7612 | MT7612U | Tahoe 26.7.3 (OpenCore), Ventura 13 (Clover) | Works (scan, WPA2, blue LED; 2.4 + 5 GHz with 5.0.1.28) |
 
-## MT7612U (9)
+## MT7612U (9) - 2.4 + 5 GHz
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|
@@ -30,13 +33,13 @@ RT5370/RT5372/RT5572, RT8070, MT7601U, MT7610U (MT7610/MT7630/MT7650 "6x9x" firm
 | 7392:a722 | MT7612-Edimax |  |
 | 7392:b720 | MT7612-GLP-7722ULC |  |
 
-## MT7612U (MT7662) (1)
+## MT7612U (MT7662) (1) - 2.4 + 5 GHz
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|
 | 0e8d:7662 | MTK - MT7662 -1 |  |
 
-## MT7610U (18)
+## MT7610U (18) - 2.4 + 5 GHz
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|
@@ -59,13 +62,13 @@ RT5370/RT5372/RT5572, RT8070, MT7601U, MT7610U (MT7610/MT7630/MT7650 "6x9x" firm
 | 7392:a711 | MT7610-Asus-A711-7392 | Edimax EW-7711MAC |
 | 7392:b711 | MT7610-Asus-B711-7392 |  |
 
-## MT7610U (MT7650) (1)
+## MT7610U (MT7650) (1) - 2.4 + 5 GHz
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|
 | 0e8d:7652 | MTK - MT7650 -1 |  |
 
-## MT7601U (3)
+## MT7601U (3) - 2.4 GHz
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|
@@ -73,7 +76,7 @@ RT5370/RT5372/RT5572, RT8070, MT7601U, MT7610U (MT7610/MT7630/MT7650 "6x9x" firm
 | 148f:760b | MTK - MT7601 - 2 | Generic MT7601U 150 Mbps dongles |
 | 7392:7710 | Edimax - MT7601 |  |
 
-## RT5572 (4)
+## RT5572 (4) - 2.4 + 5 GHz
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|
@@ -82,20 +85,20 @@ RT5370/RT5372/RT5572, RT8070, MT7601U, MT7610U (MT7610/MT7630/MT7650 "6x9x" firm
 | 148f:5572 | Ralink5572 | Generic RT5572 dongles |
 | 1740:0602 | EnGenius-RT5572 |  |
 
-## RT5372 (1)
+## RT5372 (1) - 2.4 GHz
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|
 | 148f:5372 | Ralink5372 | Generic RT5372 dongles |
 
-## RT5370 (2)
+## RT5370 (2) - 2.4 GHz
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|
 | 148f:5370 | Ralink5370 | Generic RT5370 dongles |
 | f201:5370 | TP-LINK - RT5370 |  |
 
-## RT3573 (7)
+## RT3573 (7) - 2.4 + 5 GHz
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|
@@ -107,7 +110,7 @@ RT5370/RT5372/RT5572, RT8070, MT7601U, MT7610U (MT7610/MT7630/MT7650 "6x9x" firm
 | 148f:3573 | Ralink3573 | Generic RT3573 dongles |
 | 2001:3c1f | ALPHA10 - RT3573 |  |
 
-## RT3572 (9)
+## RT3572 (9) - 2.4 + 5 GHz
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|
@@ -121,14 +124,14 @@ RT5370/RT5372/RT5572, RT8070, MT7601U, MT7610U (MT7610/MT7630/MT7650 "6x9x" firm
 | 1740:9801 | EnGenius-3572 |  |
 | 5a57:0284 | Zinwell - RT3572 |  |
 
-## RT3370 (2)
+## RT3370 (2) - 2.4 GHz
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|
 | 0df6:0050 | Sitecom16 - RT3370 |  |
 | 148f:3370 | Ralink3370 | Generic RT3370 dongles |
 
-## RT3072 (12)
+## RT3072 (12) - 2.4 GHz
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|
@@ -145,7 +148,7 @@ RT5370/RT5372/RT5572, RT8070, MT7601U, MT7610U (MT7610/MT7630/MT7650 "6x9x" firm
 | 2019:ab29 | PCI - 3072 |  |
 | 5a57:0283 | Zinwell - RT3072 |  |
 
-## RT3071 (6)
+## RT3071 (6) - 2.4 GHz
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|
@@ -156,7 +159,7 @@ RT5370/RT5372/RT5572, RT8070, MT7601U, MT7610U (MT7610/MT7630/MT7650 "6x9x" firm
 | 148f:3071 | Ralink3071 | Generic RT3071 dongles |
 | 1740:9705 | EnGenius-3071 |  |
 
-## RT3070 (34)
+## RT3070 (34) - 2.4 GHz
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|
@@ -195,14 +198,14 @@ RT5370/RT5372/RT5572, RT8070, MT7601U, MT7610U (MT7610/MT7630/MT7650 "6x9x" firm
 | 20b8:8888 | PARA INDUSTRIAL - RT3070 |  |
 | 5a57:5257 | Zinwell - RT3070 |  |
 
-## RT8070 (2)
+## RT8070 (2) - 2.4 GHz
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|
 | 0789:0168 | Logitec - RT8070 |  |
 | 148f:8070 | Ralink8070 | Generic RT8070 dongles |
 
-## RT2770 (11)
+## RT2770 (11) - 2.4 GHz, 5 GHz with the RT2750 radio
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|
@@ -218,7 +221,7 @@ RT5370/RT5372/RT5572, RT8070, MT7601U, MT7610U (MT7610/MT7630/MT7650 "6x9x" firm
 | 1d4d:0002 | Pegatron2 - 2770 |  |
 | 2019:ab24 | AboCom1, Planex - 2770 |  |
 
-## RT2870 (16)
+## RT2870 (16) - 2.4 GHz, 5 GHz with the RT2850 radio
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|
@@ -239,13 +242,13 @@ RT5370/RT5372/RT5572, RT8070, MT7601U, MT7610U (MT7610/MT7630/MT7650 "6x9x" firm
 | 1737:0071 | Linksys - RT2870 - 2 | Linksys WUSB600N (v1) |
 | 2019:ed06 | Edimax-1, Planex - 2870 |  |
 
-## RT2070 (1)
+## RT2070 (1) - 2.4 GHz
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|
 | 148f:2070 | Ralink2070 | Generic RT2070 dongles |
 
-## RT2870 family (chip detected at runtime) (97)
+## RT2870 family (chip detected at runtime) (97) - 2.4 GHz, 5 GHz if the adapter is dual band
 
 | USB ID | Vendor personality name | Known products |
 |---|---|---|

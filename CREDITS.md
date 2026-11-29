@@ -3,8 +3,9 @@
 Wireless MTUSBLegacy-WIFI stands on the work of many people. Thank you.
 
 ## Driver and firmware
-- **MediaTek Inc. / Ralink Technology Corp.** - `RT2870USBWirelessDriver.kext` 5.0.1 and the
-  firmware embedded in it. The driver is the vendor's; this project only makes it load on
+- **MediaTek Inc. / Ralink Technology Corp.** - `RT2870USBWirelessDriver.kext` 5.0.1 (the
+  dual-band 5.0.1.28 build from the D-Link Catalina package) and the firmware embedded in it.
+  The driver is the vendor's; this project only makes it load on
   macOS versions without IOUSBFamily (see README.md). All rights to it remain with its owners.
 - **MediaTek / Ralink Wifi-Utility 2.4.0** - its user client protocol (NDIS / Ralink OIDs, join
   sequence, WPA key handling) was the reference for MTUSBWiFiBar.

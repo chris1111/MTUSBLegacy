@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """Patch RT2870USBWirelessDriver.kext (MediaTek/Ralink 5.0.1) to load on top of MTUSBLegacy.kext.
 
+Known builds (CFBundleShortVersionString):
+  5.0.1.35  TP-Link build - 5 GHz only (BuildChannelList has no 2.4 GHz section,
+            default PhyMode 12 on MT76x2).
+  5.0.1.28  D-Link Catalina build - dual band (2.4 + 5 GHz, default PhyMode 11 on MT76x0/x2,
+            5 on the other chips). Same 236 USB IDs and the same OID interface.
+
 1. Renames the only imported legacy USB symbol __ZN11IOUSBDevice9metaClassE to
    __ZN11MTUSBDevice9metaClassE (same length, the file layout does not move).
 2. Removes the now invalid embedded code signature (LC_CODE_SIGNATURE, last load command).
@@ -21,18 +27,24 @@ SHIM_ID = "com.chris1111.MTUSBLegacy"
 SHIM_VER = "1.0.0"
 CALL_MESSAGE = bytes.fromhex("ff9030070000")      # callq *0x730(%rax) = this->message()
 NOP6 = bytes.fromhex("660f1f440000")
-START_FAIL_CALLS = (0x9df36, 0x9df68, 0x9df9a)     # start(): L0, L1, L2 (5.0.1, __TEXT fileoff 0)
+# start(): L0, L1, L2 failure paths (__TEXT fileoff 0), per build
+START_FAIL_CALLS = {
+    "5.0.1.35": (0x9df36, 0x9df68, 0x9df9a),
+    "5.0.1.28": (0x9e0c2, 0x9e0f4, 0x9e126),
+}
 
-def patch_binary(path):
+def patch_binary(path, version):
+    if version not in START_FAIL_CALLS:
+        sys.exit("unknown RT2870USBWirelessDriver build %s" % version)
     b = bytearray(open(path, "rb").read())
     n = b.count(OLD)
     if n != 1:
         sys.exit("expected exactly one %s, found %d" % (OLD.decode(), n))
     i = b.find(OLD)
     b[i:i + len(OLD)] = NEW
-    for o in START_FAIL_CALLS:
+    for o in START_FAIL_CALLS[version]:
         if b[o:o + 6] != CALL_MESSAGE:
-            sys.exit("unexpected code at 0x%x - not RT2870USBWirelessDriver 5.0.1?" % o)
+            sys.exit("unexpected code at 0x%x - not RT2870USBWirelessDriver %s?" % (o, version))
         b[o:o + 6] = NOP6
     magic, cpu, sub, ft, ncmds, sizeofcmds = struct.unpack_from("<IiiIII", b, 0)
     if magic != 0xFEEDFACF:
@@ -76,7 +88,8 @@ def main():
         shutil.rmtree(dst)
     shutil.copytree(src, dst, symlinks=True)
     shutil.rmtree(os.path.join(dst, "Contents", "_CodeSignature"), ignore_errors=True)
-    patch_binary(os.path.join(dst, "Contents", "MacOS", "RT2870USBWirelessDriver"))
+    version = plistlib.load(open(os.path.join(dst, "Contents", "Info.plist"), "rb"))["CFBundleShortVersionString"]
+    patch_binary(os.path.join(dst, "Contents", "MacOS", "RT2870USBWirelessDriver"), version)
     patch_plist(os.path.join(dst, "Contents", "Info.plist"))
     print("patched:", dst)
 
