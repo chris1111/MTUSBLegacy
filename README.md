@@ -15,7 +15,7 @@ MTUSBLegacy is a legacy IOUSBFamily compatibility kext that lets the original Me
 driver `RT2870USBWirelessDriver.kext` 5.0.1 load on macOS versions without IOUSBFamily
 (Tahoe 26). MTUSBWiFiBar is the menu bar app that scans, joins and remembers networks.
 
-Project page: `index.html` - Release 1.0.3
+Project page: [chris1111.github.io/MTUSBLegacy](https://chris1111.github.io/MTUSBLegacy/) - Release 1.0.3
 
 ## Supported chipsets
 MT7612U (MT7662), MT7610U (MT7610 / MT7630 / MT7650), MT7601U, RT5572, RT5372, RT5370,
