@@ -41,6 +41,14 @@ header.hero{padding:84px 0 56px;text-align:center}
   background:radial-gradient(circle at 30% 25%,rgba(56,189,248,.35),rgba(129,140,248,.18));border:1px solid rgba(56,189,248,.45);
   box-shadow:0 0 60px rgba(56,189,248,.28),inset 0 0 24px rgba(56,189,248,.2);color:#d7f2ff}
 .halo svg{width:54px;height:54px}
+.halo{position:relative;animation:breathe 4.5s ease-in-out infinite}
+.halo::before{content:"";position:absolute;inset:-34px;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(56,189,248,.45) 0%,rgba(129,140,248,.25) 40%,transparent 70%);
+  filter:blur(6px);animation:glow 4.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 40px rgba(56,189,248,.22),inset 0 0 20px rgba(56,189,248,.16)}
+  50%{box-shadow:0 0 90px rgba(56,189,248,.55),inset 0 0 30px rgba(56,189,248,.32)}}
+@keyframes glow{0%,100%{opacity:.35;transform:scale(.88)}50%{opacity:1;transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.halo,.halo::before{animation:none}}
 h1{font-size:clamp(34px,5.4vw,58px);letter-spacing:-1.2px;line-height:1.08}
 h1 span{background:linear-gradient(135deg,#7dd3fc,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{max-width:720px;margin:18px auto 0;color:var(--muted);font-size:18px}
