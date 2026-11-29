@@ -29,6 +29,67 @@ Tested:
 | TP-Link Archer T2UH | 148f:761a | MT7610U | Tahoe 26.7.3 (OpenCore), Ventura 13 (Clover) |
 | Alfa AWUS036ACM | 0e8d:7612 | MT7612U | Tahoe 26.7.3 (OpenCore), Ventura 13 (Clover) |
 
+## Known adapters
+Retail products known to use a supported USB ID (from the Linux driver tables and the makers'
+documentation). Check the USB ID of your adapter in System Information > USB: some brands
+change the chip between hardware revisions. Full list of the 236 IDs:
+[SUPPORTED_DEVICES.md](SUPPORTED_DEVICES.md).
+
+<details>
+<summary>Show the list (47 adapters)</summary>
+
+| Adapter | USB ID | Chip |
+|---|---|---|
+| ASUS USB-AC54 | 0b05:1833 | MT7612U |
+| ASUS USB-AC55 | 0b05:17eb | MT7612U |
+| ASUS USB-N53 (rev B1) | 0b05:180b | MT7612U |
+| Alfa AWUS036ACM, Aukey USB-AC1200 | 0e8d:7612 | MT7612U |
+| Netgear A6210 | 0846:9053 | MT7612U |
+| ASUS USB-AC50 | 0b05:17db | MT7610U |
+| ASUS USB-AC51 | 0b05:17d1 | MT7610U |
+| AboCom AU7212 | 07b8:7610 | MT7610U |
+| Alfa AWUS036ACHM, Aukey WF-R3 / WF-R5, Sabrent NTWLAC | 0e8d:7610 | MT7610U |
+| D-Link DWA-171 | 07d1:3d02 | MT7610U |
+| Edimax EW-7711MAC | 7392:a711 | MT7610U |
+| Generic MT7610U (reference) | 148f:7610 | MT7610U |
+| Linksys AE6000 | 13b1:003e | MT7610U |
+| Planex GW-450D | 2019:ab31 | MT7610U |
+| TP-Link Archer T1U | 2357:0105 | MT7610U |
+| TP-Link Archer T2UH, TP-Link TL-WDN5200 | 148f:761a | MT7610U |
+| TP-Link Archer T2UHP | 2357:010b | MT7610U |
+| TP-Link Archer T2UHP (US) | 2357:0123 | MT7610U |
+| TRENDnet TEW-806UBH | 20f4:806b | MT7610U |
+| ZyXEL NWD6505 | 0586:3425 | MT7610U |
+| Generic MT7601U 150 Mbps dongles | 148f:7601 | MT7601U |
+| Generic MT7601U 150 Mbps dongles | 148f:760b | MT7601U |
+| Generic RT5572 dongles | 148f:5572 | RT5572 |
+| Generic RT5372 dongles | 148f:5372 | RT5372 |
+| Generic RT5370 dongles | 148f:5370 | RT5370 |
+| Generic RT3573 dongles | 148f:3573 | RT3573 |
+| Generic RT3572 dongles | 148f:3572 | RT3572 |
+| Generic RT3370 dongles | 148f:3370 | RT3370 |
+| Generic RT3072 dongles | 148f:3072 | RT3072 |
+| Generic RT3071 dongles | 148f:3071 | RT3071 |
+| Alfa AWUS036NH, Alfa AWUS036NEH, generic RT3070 dongles | 148f:3070 | RT3070 |
+| Linksys WUSB100 (v2) | 1737:0078 | RT3070 |
+| Generic RT8070 dongles | 148f:8070 | RT8070 |
+| Alfa AWUS050NH (v1) | 148f:2770 | RT2770 |
+| D-Link DWA-137 | 07d1:3317 | RT2870 |
+| D-Link DWA-140 | 07d1:3c09 | RT2870 |
+| D-Link DWA-160 | 07d1:3c11 | RT2870 |
+| Linksys WUSB100 (v1) | 1737:0070 | RT2870 |
+| Linksys WUSB600N (v1) | 1737:0071 | RT2870 |
+| Generic RT2070 dongles | 148f:2070 | RT2070 |
+| Belkin F5D8053 | 050d:8053 | RT28xx / RT30xx |
+| Edimax EW-7717Un | 7392:7717 | RT28xx / RT30xx |
+| Edimax EW-7718Un | 7392:7718 | RT28xx / RT30xx |
+| Edimax EW-7722UTn | 7392:7722 | RT28xx / RT30xx |
+| Edimax EW-7733UnD | 7392:7733 | RT28xx / RT30xx |
+| Generic RT2870 dongles | 148f:2870 | RT28xx / RT30xx |
+| devolo WiFi ac Stick | 7392:c711 | RT28xx / RT30xx |
+
+</details>
+
 ## Tested your adapter? Tell us
 The supported list comes from the driver itself, but only real tests tell which adapters
 actually work. If you try an adapter - working or not - please
