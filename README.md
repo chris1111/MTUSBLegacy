@@ -1,3 +1,4 @@
+[![Build Wireless MTUSBLegacy-WIFI](https://github.com/chris1111/MTUSBLegacy/actions/workflows/build.yml/badge.svg)](https://github.com/chris1111/MTUSBLegacy/actions/workflows/build.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/chris1111/MTUSBLegacy/blob/main/LICENSE) [![pages-build-deployment](https://github.com/chris1111/MTUSBLegacy/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/chris1111/MTUSBLegacy/actions/workflows/pages/pages-build-deployment)
 # Wireless MTUSBLegacy-WIFI
 
 MediaTek / Ralink USB Wi-Fi on macOS Big Sur 11 to Tahoe 26, without root patching.
