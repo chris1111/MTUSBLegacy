@@ -13,12 +13,25 @@ MT7612U (MT7662), MT7610U (MT7610 / MT7630 / MT7650), MT7601U, RT5572, RT5372, R
 RT3573, RT3572, RT3370, RT3072, RT3071, RT3070, RT8070, RT2870, RT2770, RT2070.
 236 USB IDs - see [SUPPORTED_DEVICES.md](SUPPORTED_DEVICES.md).
 
-Tested on macOS Tahoe 26.7.3:
+Tested:
 
-| Dongle | USB ID | Chip |
-|---|---|---|
-| TP-Link Archer T2UH | 148f:761a | MT7610U |
-| Alfa AWUS036ACM | 0e8d:7612 | MT7612U |
+| Dongle | USB ID | Chip | macOS / bootloader |
+|---|---|---|---|
+| TP-Link Archer T2UH | 148f:761a | MT7610U | Tahoe 26.7.3 (OpenCore), Ventura 13 (Clover) |
+| Alfa AWUS036ACM | 0e8d:7612 | MT7612U | Tahoe 26.7.3 (OpenCore), Ventura 13 (Clover) |
+
+## Tested your adapter? Tell us
+The supported list comes from the driver itself, but only real tests tell which adapters
+actually work. If you try an adapter - working or not - please
+[open a discussion](https://github.com/chris1111/MTUSBLegacy/discussions/new/choose) with:
+
+- the adapter brand and model (and hardware revision if printed on it),
+- its USB ID from System Information > USB (for example `148f:5370`),
+- your macOS version and bootloader (OpenCore or Clover),
+- the result: scan, connection, 5 GHz if the adapter has it, LED, wake from sleep,
+- if something fails, `~/Library/Logs/MTUSBWiFiBar.log` (MTUSBWiFiBar > Reveal Log).
+
+Every report is added to the tested list, so the next user knows what to buy.
 
 ## Contents
 - `Shim/` - MTUSBLegacy.kext source. `MTUSBDevice`, `MTUSBInterface` and `MTUSBPipe` reproduce
@@ -47,8 +60,9 @@ nothing, so the driver never loads.
 `Wireless MTUSBLegacy-WIFI.pkg`, `index.html` and `Support_Donate.html`.
 
 GitHub Actions (`.github/workflows/build.yml`) runs the same build on every push and pull
-request and uploads the package, the kexts and the app as artifacts. Pushing a tag `v*`
-(for example `v1.0.3`) also publishes them as a GitHub release.
+request and uploads the package, the kexts and the app as artifacts. Every push to `main`
+(and every manual run) also creates or updates the GitHub release `v<version>`, the version
+being `CFBundleShortVersionString` of `Shim/Info.plist`.
 
 ## Install
 Run `Wireless MTUSBLegacy-WIFI.pkg`, choose OpenCore or Clover, then restart.
