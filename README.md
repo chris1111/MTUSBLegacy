@@ -155,6 +155,10 @@ Check that both are loaded: `kextstat | grep -i -E "MTUSB|Ralink"`
 - WEP, WPA3-SAE and WPA2-Enterprise networks are not supported.
 - For any bug choose Reveal Log in MTUSBWiFiBar and attach `~/Library/Logs/MTUSBWiFiBar.log`.
 
+## Credits
+MediaTek / Ralink, Apple IOUSBFamily, OpenCore, Clover and everyone who reports an adapter -
+see [CREDITS.md](CREDITS.md).
+
 ## License
 MIT - see [LICENSE](LICENSE). This covers the MTUSBLegacy shim, MTUSBWiFiBar, the tools, the
 installer resources and the pages. `Prebuilt/RT2870USBWirelessDriver.kext` (MediaTek / Ralink,

@@ -100,7 +100,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2.6 9.6a13.6 13.6 0 0 1 18.8 0"/><path d="M6 13.2a9 9 0 0 1 12 0"/><path d="M9.3 16.6a4.4 4.4 0 0 1 5.4 0"/><circle cx="12" cy="19.6" r="1.6" fill="currentColor" stroke="none"/></svg>Wireless MTUSBLegacy-WIFI</a>
-  <div class="links"><a href="#features">Features</a><a href="#chips">Chipsets</a><a href="#install">Install</a><a href="#app">App</a><a href="#devices">Devices</a><a href="#faq">Notes</a></div>
+  <div class="links"><a href="#features">Features</a><a href="#chips">Chipsets</a><a href="#install">Install</a><a href="#app">App</a><a href="#devices">Devices</a><a href="#faq">Notes</a><a href="#credits">Credits</a></div>
   <a class="btn ghost small" href="https://github.com/chris1111/MTUSBLegacy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Source</a>
 </div></nav>
 
@@ -206,6 +206,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
   <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
     <div>Test new builds from a USB stick EFI first. Tested an adapter? <a href="https://github.com/chris1111/MTUSBLegacy/discussions/new/choose" target="_blank" rel="noopener">Open a discussion</a> with its model, USB ID, macOS version and result so it can join the tested list.</div></div>
+</div></section>
+
+<section id="credits"><div class="wrap">
+  <h2>Credits</h2>
+  <p class="sub">This project stands on the work of many people. Thank you.</p>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">MediaTek / Ralink</h3><p>RT2870USBWirelessDriver 5.0.1 and its embedded firmware, plus the Wifi-Utility protocol MTUSBWiFiBar speaks. All rights remain with their owners.</p></div>
+    <div class="card"><h3 style="margin-top:0">Apple IOUSBFamily</h3><p>The open source IOUSBFamily 630.4.5 (APSL) is the reference for the USB objects MTUSBLegacy rebuilds &mdash; thanks to AnV for the source package.</p></div>
+    <div class="card"><h3 style="margin-top:0">OpenCore</h3><p><a href="https://github.com/acidanthera/OpenCorePkg" target="_blank" rel="noopener">acidanthera/OpenCorePkg</a> &mdash; kext injection through Kernel &gt; Add.</p></div>
+    <div class="card"><h3 style="margin-top:0">Clover</h3><p><a href="https://github.com/CloverHackyColor/CloverBootloader" target="_blank" rel="noopener">CloverHackyColor/CloverBootloader</a> &mdash; kext injection, and the MountESP / partutil scripts the installer uses to reach the EFI.</p></div>
+    <div class="card"><h3 style="margin-top:0">Device information</h3><p>Linux mt76 / rt2800usb device tables, ALFA Network documentation and WikiDevi for the retail product names.</p></div>
+    <div class="card"><h3 style="margin-top:0">You</h3><p>Everyone who reports a tested adapter in <a href="https://github.com/chris1111/MTUSBLegacy/discussions" target="_blank" rel="noopener">Discussions</a>.</p></div>
+  </div>
+  <p class="sub" style="margin:20px 0 0">Full list: <a href="https://github.com/chris1111/MTUSBLegacy/blob/main/CREDITS.md" target="_blank" rel="noopener">CREDITS.md</a></p>
 </div></section>
 
 <footer><div class="wrap">
