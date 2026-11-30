@@ -125,10 +125,14 @@ cp -R ./PKG/Resources/Resources "$PD/"
 pkgutil --flatten "$PD" "$R/$PKG_NAME"
 [ -s "$R/$PKG_NAME" ] || { echo "error: $PKG_NAME was not produced"; exit 1; }
 
+# Real Mac installer (Intel Macs without OpenCore or Clover), next to the kexts and the app
+if [ -f ./tools/Install_RealMac.command ]; then
+  cp -f ./tools/Install_RealMac.command "$R/"
+  chmod 755 "$R/Install_RealMac.command"
+fi
+
 # ---------------------------------------------------------------- pages
-for F in Support_Donate.html index.html; do
-  [ -f "$F" ] && cp -f "$F" "$R/"
-done
+[ -f Support_Donate.html ] && cp -f Support_Donate.html "$R/"
 # PayPal icon on the donation page (osxutils seticon, x86_64)
 if [ -f "$R/Support_Donate.html" ] && [ -x ./PKG/script/SETICON/seticon ] && [ -f ./PKG/script/SETICON/Paypal.icns ]; then
   ./PKG/script/SETICON/seticon -d ./PKG/script/SETICON/Paypal.icns "$R/Support_Donate.html" \

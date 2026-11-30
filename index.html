@@ -194,6 +194,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   RT2870USBWirelessDriver.kext</pre></div>
   </div>
   <p class="sub" style="margin:20px 0 0">Check that both are loaded: <code>kextstat | grep -i -E "MTUSB|Ralink"</code></p>
+
+  <h3 style="margin-top:34px">Real Intel Mac (without OpenCore or Clover)</h3>
+  <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+    <div><b>Real Intel Macs only.</b> <code>Install_RealMac.command</code> is not for a Mac booted with OpenCore or Clover: it detects them, stops and points to <b>Wireless MTUSBLegacy-WIFI.pkg</b>. Never keep the two kexts in the EFI and in <code>/Library/Extensions</code> at the same time.</div></div>
+  <div class="two" style="margin-top:16px">
+    <div class="card"><h3 style="margin-top:0">Get the script</h3>
+      <p><b>Compiled the project:</b> run <code>./Create_Build.tool</code>, open <code>Build/Release</code> and double-click <code>Install_RealMac.command</code>.</p>
+      <p style="margin-top:8px"><b>Not compiled:</b> download <code>Wireless-MTUSBLegacy-WIFI-RealMac.zip</code> from <a href="https://github.com/chris1111/Wireless-MTUSBLegacy-WIFI/releases" target="_blank" rel="noopener">Releases</a>, unzip it and double-click <code>Install_RealMac.command</code> (right-click &gt; Open if macOS blocks it).</p>
+      <p style="margin-top:8px">SIP kext protection must be off: from Recovery, <code>csrutil enable --without kext</code>.</p></div>
+    <div class="card"><h3 style="margin-top:0">What it does</h3>
+<pre>1  Asks for the administrator password
+2  Checks: Intel Mac, kexts and app next to it
+3  OpenCore or Clover found: stops (use the PKG)
+   otherwise asks you to confirm a real Mac
+4  Warns if SIP kext protection is on
+5  Installs the kexts in /Library/Extensions
+   (root:wheel, 755) and the app in /Applications
+6  Installs the launch agent, starts the app
+7  Touches /Library/Extensions</pre>
+      <p style="margin-top:8px">Nothing changes before step 5. Then allow the extensions in Privacy &amp; Security and restart. Uninstall: <code>./Install_RealMac.command --uninstall</code>.</p></div>
+  </div>
 </div></section>
 
 <section id="app"><div class="wrap">

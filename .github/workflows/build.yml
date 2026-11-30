@@ -33,7 +33,7 @@ jobs:
           set -e
           R=Build/Release
           for f in MTUSBLegacy.kext RT2870USBWirelessDriver.kext MTUSBWiFiBar.app \
-                   "Wireless MTUSBLegacy-WIFI.pkg" index.html Support_Donate.html; do
+                   "Wireless MTUSBLegacy-WIFI.pkg" Support_Donate.html Install_RealMac.command; do
             [ -e "$R/$f" ] || { echo "missing: $f"; exit 1; }
           done
           ls -la "$R"
@@ -45,6 +45,12 @@ jobs:
           mkdir -p ../Kexts && cp -R MTUSBLegacy.kext RT2870USBWirelessDriver.kext ../Kexts/
           ditto -c -k --sequesterRsrc --keepParent ../Kexts ../../MTUSBLegacy-Kexts.zip
           ditto -c -k --sequesterRsrc --keepParent MTUSBWiFiBar.app ../../MTUSBWiFiBar.zip
+          # Real Intel Macs without OpenCore or Clover: kexts + app + executable install script
+          mkdir -p "../Wireless-MTUSBLegacy-WIFI-RealMac"
+          cp -R MTUSBLegacy.kext RT2870USBWirelessDriver.kext MTUSBWiFiBar.app ../Wireless-MTUSBLegacy-WIFI-RealMac/
+          cp Install_RealMac.command ../Wireless-MTUSBLegacy-WIFI-RealMac/
+          chmod 755 ../Wireless-MTUSBLegacy-WIFI-RealMac/Install_RealMac.command
+          ditto -c -k --sequesterRsrc --keepParent ../Wireless-MTUSBLegacy-WIFI-RealMac ../../Wireless-MTUSBLegacy-WIFI-RealMac.zip
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -54,7 +60,7 @@ jobs:
             Wireless-MTUSBLegacy-WIFI-pkg.zip
             MTUSBLegacy-Kexts.zip
             MTUSBWiFiBar.zip
-            Build/Release/index.html
+            Wireless-MTUSBLegacy-WIFI-RealMac.zip
             Build/Release/Support_Donate.html
 
       - name: Read the release version
@@ -78,3 +84,4 @@ jobs:
             Wireless-MTUSBLegacy-WIFI-pkg.zip
             MTUSBLegacy-Kexts.zip
             MTUSBWiFiBar.zip
+            Wireless-MTUSBLegacy-WIFI-RealMac.zip

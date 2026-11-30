@@ -127,6 +127,8 @@ Every report is added to the tested list, so the next user knows what to buy.
   Ralink OIDs of the vendor Wifi-Utility (scan, BSSID list, WPA/WPA2-PSK join, disconnect).
 - `PKG/` - installer resources (16 languages), Distribution and scripts.
 - `tools/gen_shim_plist.py` - regenerates the shim personalities from the driver's VID:PID list.
+- `tools/Install_RealMac.command` - installer for real Intel Macs without OpenCore or Clover (copied to
+  `Build/Release` by `Create_Build.tool`, shipped in `Wireless-MTUSBLegacy-WIFI-RealMac.zip`).
 
 ## Safety
 At start the shim checks every vtable offset the driver uses (OSObject, IOService, device,
@@ -156,6 +158,41 @@ The package installs the two kexts in the EFI, `MTUSBWiFiBar.app` in `/Applicati
 Both kexts in `EFI/CLOVER/kexts/Other`.
 
 Check that both are loaded: `kextstat | grep -i -E "MTUSB|Ralink"`
+
+### Real Mac (Intel, without OpenCore or Clover)
+> **Warning:** `Install_RealMac.command` is for **real Intel Macs only**, booted without OpenCore
+> or Clover. Booted with OpenCore or Clover: use `Wireless MTUSBLegacy-WIFI.pkg` above.
+> Never keep the two kexts in the EFI (OpenCore or Clover) and in `/Library/Extensions` at the
+> same time.
+
+What the script does, in this order:
+1. Asks for the administrator password.
+2. Checks the Mac: Intel only, and the two kexts and `MTUSBWiFiBar.app` must sit next to it.
+3. Shows the warning above. If the Mac was booted with OpenCore or Clover it stops there and
+   points to the PKG; otherwise it asks you to confirm it is a real Mac (y/N). It recognizes a
+   Hackintosh by its SMC emulator (VirtualSMC / FakeSMC), the bootloader marks (NVRAM, logout
+   hook) or MTUSBLegacy already injected from the EFI.
+4. Warns when SIP kext protection is on (the kexts are not signed by Apple and would not load)
+   and asks whether to continue. To turn it off, from Recovery: `csrutil enable --without kext`
+   (or `csrutil disable`).
+5. Replaces any previous copy and installs the two kexts in `/Library/Extensions`
+   (root:wheel, 755), then `MTUSBWiFiBar.app` in `/Applications`.
+6. Installs the launch agent `/Library/LaunchAgents/MTK.Software.plist` and starts MTUSBWiFiBar.
+7. Touches `/Library/Extensions` so macOS rebuilds its kext cache.
+
+Nothing is changed before step 5: answering no, or a failed check, leaves the Mac untouched.
+
+- **You compiled the project:** after `./Create_Build.tool`, open `Build/Release` and double-click
+  `Install_RealMac.command` (copied there from `tools/`, next to the kexts and the app).
+- **You did not compile:** download `Wireless-MTUSBLegacy-WIFI-RealMac.zip` from
+  [Releases](https://github.com/chris1111/Wireless-MTUSBLegacy-WIFI/releases), unzip it and
+  double-click `Install_RealMac.command` (the kexts, the app and the script are side by side).
+  If macOS blocks the downloaded script, right-click it > Open.
+
+Then allow the extensions in System Settings > Privacy & Security if asked, and restart.
+Uninstall: run `./Install_RealMac.command --uninstall` from the same folder in Terminal. It stops
+MTUSBWiFiBar and removes the launch agent, the app, the two kexts from `/Library/Extensions` and
+the installer receipts, then touches `/Library/Extensions`. Restart to unload the kexts.
 
 ## Notes
 - x86_64 kexts: Intel Macs and Hackintosh only.
