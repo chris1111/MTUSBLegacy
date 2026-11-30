@@ -128,7 +128,7 @@ Every report is added to the tested list, so the next user knows what to buy.
 - `PKG/` - installer resources (16 languages), Distribution and scripts.
 - `tools/gen_shim_plist.py` - regenerates the shim personalities from the driver's VID:PID list.
 - `tools/Install_RealMac.command` - installer for real Intel Macs without OpenCore or Clover (copied to
-  `Build/Release` by `Create_Build.tool`, shipped in `Wireless-MTUSBLegacy-WIFI-RealMac.zip`).
+  `Build/Release` by `Create_Build.tool`, shipped in the release zip).
 
 ## Safety
 At start the shim checks every vtable offset the driver uses (OSObject, IOService, device,
@@ -184,7 +184,7 @@ Nothing is changed before step 5: answering no, or a failed check, leaves the Ma
 
 - **You compiled the project:** after `./Create_Build.tool`, open `Build/Release` and double-click
   `Install_RealMac.command` (copied there from `tools/`, next to the kexts and the app).
-- **You did not compile:** download `Wireless-MTUSBLegacy-WIFI-RealMac.zip` from
+- **You did not compile:** download `Wireless-MTUSBLegacy-WIFI-<version>.zip` from
   [Releases](https://github.com/chris1111/Wireless-MTUSBLegacy-WIFI/releases), unzip it and
   double-click `Install_RealMac.command` (the kexts, the app and the script are side by side).
   If macOS blocks the downloaded script, right-click it > Open.
